@@ -29,7 +29,7 @@ main{position:relative;z-index:1}
 .card:hover,.card:focus-within{border-color:var(--sun);transform:translateY(-3px)}
 .card h3{font-size:25px;line-height:1;margin:0 0 6px;color:var(--dim)}
 .card p.quote{font-size:12px;line-height:1.45;margin:0;color:rgba(154, 163, 199, 0.7);font-style:italic}
-a:focus-visible,input:focus-visible,button:focus-visible{outline:2px solid var(--sun);outline-offset:3px}
+a:focus-visible,input:focus-visible,button:focus-visible,.card.released:focus-visible,.dept-card-btn:focus-visible{outline:2px solid var(--sun);outline-offset:3px}
 #outro{height:320vh}
 .pin2{position:sticky;top:0;height:100vh;display:grid;grid-template-columns:1fr 1fr;align-items:center;gap:24px;max-width:1100px;margin:0 auto;padding:24px}
 #fig{width:100%;height:78vh;justify-self:center}
@@ -47,7 +47,7 @@ a:focus-visible,input:focus-visible,button:focus-visible{outline:2px solid var(-
   padding: 6px 14px; border-radius: 20px; font-size: 11px; text-transform: uppercase;
   transition: background 0.2s, color 0.2s; letter-spacing: 1px; width: 100%; text-align: center;
 }
-.card.released:hover .read-btn { background: var(--sun); color: var(--void); }
+.card.released:hover .read-btn, .card.released:focus-visible .read-btn { background: var(--sun); color: var(--void); }
 
 /* Logo */
 #intro-logo {
@@ -232,7 +232,7 @@ a:focus-visible,input:focus-visible,button:focus-visible{outline:2px solid var(-
   border-radius: 12px; padding: 12px 14px; text-align: left; cursor: pointer;
   transition: all 0.25s cubic-bezier(0.25, 1, 0.5, 1); display: flex; flex-direction: column;
   justify-content: space-between; min-height: 78px; position: relative; overflow: hidden;
-  box-sizing: border-box;
+  box-sizing: border-box; font: inherit; color: inherit;
 }
 .dept-card-btn:hover {
   background: rgba(20, 26, 68, 0.95); border-color: var(--sun);
@@ -1100,27 +1100,29 @@ body { cursor: default; }
   </a>
 </div>
 </div></div></section>
-<div id="reader-overlay" role="dialog" aria-modal="true" aria-label="Newsletter Reader">
+</main>
+
+<div id="reader-overlay" role="dialog" aria-modal="true" aria-labelledby="reader-edition-tag" tabindex="-1">
   <canvas id="reader-sky" aria-hidden="true"></canvas>
-  <button id="close-reader" onclick="closeEdition()" aria-label="Close reader">✕ Back to Archive</button>
+  <button type="button" id="close-reader" onclick="closeEdition()" aria-label="Close reader">✕ Back to Archive</button>
   
   <div class="reader-shell">
-    <button id="reader-prev-btn" class="reader-nav-arrow left-arrow" onclick="navReader(-1)" aria-label="Previous page">
+    <button type="button" id="reader-prev-btn" class="reader-nav-arrow left-arrow" onclick="navReader(-1)" aria-label="Previous page">
       <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
         <polyline points="15 18 9 12 15 6"></polyline>
       </svg>
     </button>
 
-    <div class="reader-card-frame" id="reader-card-frame">
+    <div class="reader-card-frame" id="reader-card-frame" tabindex="-1">
       <header class="reader-topbar">
         <div class="reader-badge">
           <span id="reader-edition-tag">ASTRA PERIHELION • NOVEMBER</span>
         </div>
         <div class="reader-top-controls">
-          <button class="mobile-nav-arrow" id="mobile-prev-btn" onclick="navReader(-1)" aria-label="Previous page">‹</button>
+          <button type="button" class="mobile-nav-arrow" id="mobile-prev-btn" onclick="navReader(-1)" aria-label="Previous page">‹</button>
           <div class="reader-page-indicator" id="reader-page-indicator">1 / 6</div>
-          <button class="mobile-nav-arrow" id="mobile-next-btn" onclick="navReader(1)" aria-label="Next page">›</button>
-          <button class="reader-close-btn" onclick="closeEdition()" aria-label="Close reader">✕</button>
+          <button type="button" class="mobile-nav-arrow" id="mobile-next-btn" onclick="navReader(1)" aria-label="Next page">›</button>
+          <button type="button" class="reader-close-btn" onclick="closeEdition()" aria-label="Close reader">✕</button>
         </div>
       </header>
 
@@ -1131,14 +1133,13 @@ body { cursor: default; }
       <nav class="reader-nav-strip" id="reader-nav-strip" aria-label="Department navigation"></nav>
     </div>
 
-    <button id="reader-next-btn" class="reader-nav-arrow right-arrow" onclick="navReader(1)" aria-label="Next page">
+    <button type="button" id="reader-next-btn" class="reader-nav-arrow right-arrow" onclick="navReader(1)" aria-label="Next page">
       <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
         <polyline points="9 18 15 12 9 6"></polyline>
       </svg>
     </button>
   </div>
 </div>
-</main>
 
 <script>
 const RM=matchMedia('(prefers-reduced-motion: reduce)').matches;
@@ -1193,8 +1194,17 @@ M.forEach((m,i)=>{
   const c=document.createElement('article');
   c.className='card' + (isReleased ? ' released' : '');
   if (isReleased) {
+    c.setAttribute('role', 'button');
+    c.setAttribute('tabindex', '0');
+    c.setAttribute('aria-label', `Read ${m[0]} Edition`);
     c.onclick = () => openEdition(i);
-    c.innerHTML=`<h3 class="serif">${m[0]}</h3><p class="quote">"${m[1]}"</p><div class="read-btn">Read Edition</div>`;
+    c.addEventListener('keydown', (e) => {
+      if (e.key === 'Enter' || e.key === ' ') {
+        e.preventDefault();
+        openEdition(i);
+      }
+    });
+    c.innerHTML=`<h3 class="serif">${m[0]}</h3><p class="quote">"${m[1]}"</p><span class="read-btn">Read Edition</span>`;
   } else {
     c.innerHTML=`<h3 class="serif">${m[0]}</h3><p class="quote">"${m[1]}"</p>`;
   }
@@ -1832,8 +1842,8 @@ const JANUARY_DEPARTMENTS = [
         subtitle: "After eight years and nine planetary flybys, ESA and JAXA’s BepiColombo enters twin-orbiter science prep around Mercury after its historic December split.",
         figure: {
           src: "january/article_bepicolombo.webp",
-          alt: "BepiColombo dual-orbiter illustration and Mercury dual-orbit arrival sequence schematic",
-          caption: "Left: BepiColombo dual-orbiter illustration (ESA/ATG Medialab). Right: Dual polar/elliptical orbit schematic."
+          alt: "ESA artist impression of BepiColombo entering orbit around Mercury and dual-orbit arrival sequence schematic",
+          caption: "Left: BepiColombo entering orbit around Mercury (artist’s impression). Credit: ESA (CC BY-SA 3.0 IGO). Right: Dual polar/elliptical orbit schematic."
         },
         paragraphs: [
           "On the night of <strong>9–10 December 2026</strong>, ESA’s <strong>Mercury Planetary Orbiter (MPO)</strong> and JAXA’s <strong>Mercury Magnetospheric Orbiter (Mio)</strong> cleanly separated around Mercury—making <strong>BepiColombo</strong> the first mission in history to study the innermost planet with <strong>two spacecraft simultaneously</strong>. Following an eight-year voyage and <strong>nine gravity-assist flybys</strong>, the stack shed its transfer module on <strong>3 September 2026</strong> and braked into Mercury’s elliptical orbit on <strong>21 November 2026</strong>.",
@@ -1858,7 +1868,8 @@ const JANUARY_DEPARTMENTS = [
         references: [
           { text: "ESA BepiColombo", url: "https://www.esa.int/articles/about-us/directorates/science/bepicolombo/latest-updates-bepicolombo-s-arrival-at-mercury" },
           { text: "DLR", url: "https://www.dlr.de/en/latest/news/2026/bepicolombo-arrives-at-mercury-next-the-two-orbiters-separate" },
-          { text: "Eos (AGU)", url: "https://eos.org/research-and-developments/bepicolombo-arrives-at-mercury" }
+          { text: "Eos (AGU)", url: "https://eos.org/research-and-developments/bepicolombo-arrives-at-mercury" },
+          { text: "ESA Artwork (Wikimedia Commons, CC BY-SA 3.0 IGO)", url: "https://commons.wikimedia.org/wiki/File:BepiColombo_entering_orbit_around_Mercury_(artist_impression)_ESA402726.jpg" }
         ]
       },
       {
@@ -1917,20 +1928,59 @@ const JANUARY_DEPARTMENTS = [
     id: "astro",
     num: "02",
     name: "Astrophysics & Research",
-    tagline: "Coming Soon",
+    tagline: "Dark Matter & Quenched Dwarfs",
     leads: "Aditya (Head) &nbsp;|&nbsp; Mridul (Co-Head)",
-    summary: "Placeholder section for the January edition of Astrophysics & Research. Articles will be added here soon.",
-    highlights: [
+    summary: "Testing dark matter versus MOND with truly isolated galaxies measured by DESI, and tracing the orbital histories behind isolated dwarf galaxies that stopped forming stars.",
+    articles: [
       {
-        title: "January Feature — Placeholder",
-        desc: "Content for Astrophysics & Research in the January edition is currently in progress."
+        kicker: "Astrophysics • Dark Matter & Lensing",
+        title: "Lonely Galaxies Still Point to Dark Matter",
+        subtitle: "ROTATION CURVES: WHY A CLEAN SAMPLE MATTERS",
+        figure: {
+          src: "january/article_mcg_01_02_015.webp",
+          alt: "Hubble Space Telescope image of the isolated spiral galaxy MCG+01-02-015",
+          caption: "Figure 1: The isolated galaxy MCG+01-02-015, imaged by the Hubble Space Telescope. Image Credit: ESA/Hubble & NASA and N. Grogin (STScI); Acknowledgement: Judy Schmidt."
+        },
+        paragraphs: [
+          "Stars and gas in the outer parts of galaxies move faster than visible matter alone can explain. Most astronomers attribute this to unseen dark matter. An alternative idea, called Modified Newtonian Dynamics (MOND), changes the law of gravity instead.",
+          "Truly isolated galaxies offer a way to tell them apart, through their <strong>Rotation Curves</strong>.",
+          "A <em>rotation curve</em> shows how orbital speed changes with distance from a galaxy’s centre. Far from the galaxy, it can be inferred from weak gravitational lensing: the slight distortion of background galaxies by foreground mass. With dark matter, the curve of an isolated galaxy should eventually fall. MOND predicts that it stays flat.",
+          "A 2024 study found flat curves out to about 3 million light-years. A new preprint by Qinxun Li and collaborators re-examined how the galaxies were chosen. Using more precise distances from the Dark Energy Spectroscopic Instrument (DESI), they found that the curves of truly isolated galaxies begin to fall beyond about 1 million light-years, as dark matter predicts.",
+          "When they added errors like those of the earlier, colour-based distance estimates, only about 1 in 4 of the galaxies selected that way also passed the test with precise distances. Unnoticed neighbours can make the curves appear flat.",
+          "This work combines gravity, lensing and spectroscopy. It shows how sample selection can change a scientific conclusion."
+        ],
+        didYouKnow: "No other galaxy is known within 100 million light-years of the one in Figure 1.",
+        references: [
+          { text: "Big Think, E. Siegel, “The strongest evidence against dark matter just evaporated,” 23 December 2026", url: "https://bigthink.com/starts-with-a-bang/evidence-against-dark-matter-evaporated/" },
+          { text: "arXiv, Q. Li et al., preprint 2612.18036", url: "https://arxiv.org/abs/2612.18036" },
+          { text: "The Astrophysical Journal Letters, T. Mistele et al., 2024", url: "https://iopscience.iop.org/article/10.3847/2041-8213/ad54b0" }
+        ]
       },
       {
-        title: "Research Spotlight",
-        desc: "Space reserved for upcoming astrophysics deep dives and paper summaries."
+        kicker: "Astrophysics • Galaxy Evolution",
+        title: "A Galaxy’s Past Can Switch Off Its Stars",
+        subtitle: "QUENCHED DWARFS: CLUES FROM THEIR PAST JOURNEYS",
+        figure: {
+          src: "january/article_quenched_dwarfs.webp",
+          alt: "Simulation plot of isolated quenched dwarf galaxies overlaid on dark matter surface density",
+          caption: "Figure 2: Isolated quenched dwarf galaxies (green circles) plotted over the surface density of dark matter in a simulation. Image Credit: Um, Baxter & Nadler (2026), CC BY 4.0."
+        },
+        paragraphs: [
+          "Imagine a small galaxy far from any large neighbour. With nothing nearby to disturb it, you might expect it to keep forming stars. Yet some of these isolated galaxies show no sign of star formation. So what switched them off?",
+          "The answer may lie in their <strong>Orbital History</strong>.",
+          "A galaxy that has stopped forming stars is called <em>quenched</em>. Sophia Um, Devontae C. Baxter and Ethan O. Nadler studied isolated dwarf galaxies in TNG50, a computer simulation of the universe. The dwarfs contain about 10<sup>7</sup> to 10<sup>9</sup> times the Sun’s mass in stars.",
+          "For each dwarf, they traced its past orbit and found the closest it had ever come to a massive galaxy. This distance, called <em>R</em><sub>peri</sub>, proved to be a reliable guide to the dwarf’s star formation history.",
+          "The quenched dwarfs separate into two groups. <em>Backsplash galaxies</em> once passed close to a massive galaxy and moved away again. The others may have lost their gas to the cosmic web, the large network of matter across the universe, or been quenched by processes inside the galaxy itself.",
+          "This study links galaxy evolution, orbital motion and dark matter. Its predictions can be tested by surveys such as Rubin LSST, Euclid and Roman."
+        ],
+        didYouKnow: "The closest past approach, <em>R</em><sub>peri</sub>, is also strongly linked to the mass of a dwarf’s dark matter halo.",
+        references: [
+          { text: "The Open Journal of Astrophysics, “Linking orbital history to the quenching of isolated dwarf galaxies,” 23 December 2026", url: "https://doi.org/10.33232/001c.176727" },
+          { text: "arXiv, “Linking orbital history to the quenching of isolated dwarf galaxies”", url: "https://arxiv.org/abs/2609.04385" }
+        ]
       }
     ],
-    tags: ["January Edition", "Astrophysics", "Coming Soon"]
+    tags: ["Dark Matter", "MOND", "DESI", "Rotation Curves", "Quenched Dwarfs", "TNG50"]
   },
   {
     id: "data",
@@ -2132,14 +2182,42 @@ function getActiveDepartments() {
 }
 
 let isReaderOpen = false;
+let lastFocusedElement = null;
+
+function getReaderFocusableElements() {
+  const overlay = $('reader-overlay');
+  if (!overlay) return [];
+  const candidates = overlay.querySelectorAll(
+    'a[href], button:not(:disabled), input:not(:disabled), select:not(:disabled), textarea:not(:disabled), [tabindex]:not([tabindex="-1"])'
+  );
+  return [...candidates].filter(el => el.offsetParent !== null && getComputedStyle(el).visibility !== 'hidden');
+}
+
+function setBackgroundInert(active) {
+  const mainEl = document.querySelector('main');
+  if (!mainEl) return;
+  mainEl.inert = active;
+  if (active) mainEl.setAttribute('aria-hidden', 'true');
+  else mainEl.removeAttribute('aria-hidden');
+}
 
 function openEdition(index) {
+  lastFocusedElement = document.activeElement instanceof HTMLElement ? document.activeElement : null;
   isReaderOpen = true;
   currentEditionIndex = index;
   currentReaderPage = 0;
-  $('reader-overlay').classList.add('visible');
+  const overlay = $('reader-overlay');
+  overlay.classList.add('visible');
+  setBackgroundInert(true);
   document.body.style.overflow = 'hidden';
   renderReaderPage();
+  requestAnimationFrame(() => {
+    const focusables = getReaderFocusableElements();
+    const initialTarget = focusables.find(el => el.id === 'close-reader' || el.classList.contains('reader-close-btn')) || focusables[0] || $('reader-card-frame') || overlay;
+    if (initialTarget && typeof initialTarget.focus === 'function') {
+      initialTarget.focus({ preventScroll: true });
+    }
+  });
   if (!RM && typeof requestReaderFrame === 'function') requestReaderFrame();
 }
 
@@ -2148,7 +2226,12 @@ function closeEdition() {
   curCard = null;
   if (typeof tc !== 'undefined') tc.classList.remove('locked');
   $('reader-overlay').classList.remove('visible');
+  setBackgroundInert(false);
   document.body.style.overflow = '';
+  if (lastFocusedElement && lastFocusedElement.isConnected && typeof lastFocusedElement.focus === 'function') {
+    lastFocusedElement.focus({ preventScroll: true });
+  }
+  lastFocusedElement = null;
 }
 
 function navReader(delta) {
@@ -2206,7 +2289,7 @@ function renderReaderPage() {
 
         <div class="dept-grid">
           ${depts.map((dept, idx) => `
-            <div class="dept-card-btn" onclick="jumpReaderPage(${idx + 1})" role="button" tabindex="0">
+            <button type="button" class="dept-card-btn" onclick="jumpReaderPage(${idx + 1})">
               <div class="dept-card-top">
                 <span class="dept-card-num">${dept.num}</span>
               </div>
@@ -2214,7 +2297,7 @@ function renderReaderPage() {
                 <div class="dept-card-name">${dept.name}</div>
                 <div class="dept-card-tagline">${dept.tagline}</div>
               </div>
-            </div>
+            </button>
           `).join('')}
         </div>
       </div>
@@ -2410,6 +2493,12 @@ function renderReaderPage() {
     </button>
   `).join('');
 
+  // Keep keyboard focus inside the dialog if an activated control was replaced by innerHTML
+  if (isReaderOpen && (!document.activeElement || !$('reader-overlay').contains(document.activeElement))) {
+    const frame = $('reader-card-frame');
+    if (frame && typeof frame.focus === 'function') frame.focus({ preventScroll: true });
+  }
+
   // Re-evaluate hover target if cursor is currently over a pill or button
   requestAnimationFrame(() => {
     const hovered = document.elementFromPoint(mX, mY)?.closest('.card, .dept-card-btn, .reader-pill');
@@ -2423,12 +2512,47 @@ function renderReaderPage() {
   });
 }
 
-// Keyboard navigation (Left / Right / Escape)
+// Keyboard navigation (Tab focus trap / Left / Right / Escape)
 window.addEventListener('keydown', (e) => {
-  if (!$('reader-overlay') || !$('reader-overlay').classList.contains('visible')) return;
-  if (e.key === 'ArrowRight') navReader(1);
-  else if (e.key === 'ArrowLeft') navReader(-1);
-  else if (e.key === 'Escape') closeEdition();
+  const overlay = $('reader-overlay');
+  if (!overlay || !overlay.classList.contains('visible')) return;
+  if (e.key === 'Tab') {
+    const focusables = getReaderFocusableElements();
+    if (!focusables.length) {
+      e.preventDefault();
+      overlay.focus({ preventScroll: true });
+      return;
+    }
+    const first = focusables[0];
+    const last = focusables[focusables.length - 1];
+    const active = document.activeElement;
+    if (e.shiftKey) {
+      if (active === first || !overlay.contains(active) || active === overlay || active === $('reader-card-frame')) {
+        e.preventDefault();
+        last.focus();
+      }
+    } else {
+      if (active === last || !overlay.contains(active)) {
+        e.preventDefault();
+        first.focus();
+      }
+    }
+    return;
+  }
+  if (e.key === 'Escape') {
+    e.preventDefault();
+    e.stopPropagation();
+    closeEdition();
+    return;
+  }
+  if (e.target && /^(INPUT|TEXTAREA|SELECT)$/.test(e.target.tagName)) return;
+  if (e.key === 'ArrowRight') {
+    e.preventDefault();
+    navReader(1);
+  } else if (e.key === 'ArrowLeft') {
+    e.preventDefault();
+    navReader(-1);
+  }
 });
 
 if ($('reader-overlay')) {
