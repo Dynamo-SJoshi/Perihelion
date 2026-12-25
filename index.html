@@ -437,6 +437,218 @@ a:focus-visible,input:focus-visible,button:focus-visible{outline:2px solid var(-
   margin: 0;
 }
 
+/* Optional Journal Stats, Guide Box & Tables (only used when provided by an article) */
+.journal-stats {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 10px;
+  margin: 16px 0;
+}
+.journal-stat-card {
+  background: rgba(12, 16, 48, 0.72);
+  border: 1px solid rgba(255, 178, 62, 0.25);
+  border-left: 3px solid var(--sun);
+  border-radius: 0 8px 8px 0;
+  padding: 10px 12px;
+}
+.journal-stat-value {
+  font-size: 15px;
+  font-weight: 700;
+  color: var(--ink);
+  line-height: 1.25;
+}
+.journal-stat-label {
+  font-size: 11.5px;
+  color: var(--dim);
+  margin-top: 2px;
+  line-height: 1.35;
+}
+.journal-guide-box {
+  background: rgba(12, 16, 48, 0.68);
+  border: 1px solid rgba(154, 163, 199, 0.24);
+  border-radius: 10px;
+  padding: 14px 16px;
+  margin: 16px 0;
+}
+.journal-guide-title {
+  font-size: 11px;
+  letter-spacing: 1.5px;
+  text-transform: uppercase;
+  color: var(--sun);
+  font-weight: 700;
+  margin: 0 0 10px;
+}
+.journal-guide-grid {
+  display: grid;
+  grid-template-columns: 1.15fr 0.85fr;
+  gap: 16px;
+}
+.journal-guide-box ul,
+.journal-guide-box ol {
+  margin: 0;
+  padding-left: 18px;
+  display: flex;
+  flex-direction: column;
+  gap: 7px;
+  font-size: 13px;
+  line-height: 1.55;
+  color: #ccd3ec;
+}
+.journal-table-section {
+  margin: 18px 0;
+}
+.journal-table-heading {
+  font-size: 12.5px;
+  font-weight: 600;
+  color: var(--ink);
+  margin: 0 0 8px;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+.journal-table-heading::before {
+  content: "";
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: var(--sun);
+  flex-shrink: 0;
+}
+.journal-table-wrap {
+  width: 100%;
+  overflow-x: auto;
+  border: 1px solid rgba(154, 163, 199, 0.22);
+  border-radius: 10px;
+  background: rgba(6, 8, 22, 0.65);
+}
+.journal-table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 12.5px;
+  line-height: 1.45;
+  min-width: 520px;
+}
+.journal-table thead th {
+  text-align: left;
+  padding: 9px 12px;
+  background: rgba(12, 16, 48, 0.96);
+  color: var(--sun);
+  font-weight: 600;
+  font-size: 11px;
+  letter-spacing: 0.6px;
+  border-bottom: 1px solid rgba(255, 178, 62, 0.3);
+}
+.journal-table tbody td {
+  padding: 8px 12px;
+  color: #ccd3ec;
+  border-bottom: 1px solid rgba(154, 163, 199, 0.14);
+  vertical-align: top;
+}
+.journal-table tbody tr:last-child td {
+  border-bottom: none;
+}
+.journal-table tbody td:first-child {
+  color: var(--ink);
+  font-weight: 600;
+  white-space: nowrap;
+}
+
+/* Optional Interactive Feature Card with Clickable QR */
+.journal-interactive-card {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 20px;
+  background: rgba(12, 16, 48, 0.78);
+  border: 1px solid rgba(255, 178, 62, 0.35);
+  border-radius: 12px;
+  padding: 16px 18px;
+  margin: 18px 0;
+}
+.journal-interactive-copy {
+  flex: 1;
+  min-width: 0;
+}
+.journal-interactive-kicker {
+  font-size: 10px;
+  letter-spacing: 1.8px;
+  text-transform: uppercase;
+  color: var(--sun);
+  font-weight: 700;
+  margin-bottom: 4px;
+}
+.journal-interactive-title {
+  font-size: 17px;
+  color: var(--ink);
+  margin: 0 0 6px;
+  line-height: 1.25;
+}
+.journal-interactive-desc {
+  font-size: 13px;
+  color: var(--dim);
+  line-height: 1.55;
+  margin: 0 0 12px;
+}
+.journal-interactive-actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 10px;
+}
+.journal-interactive-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  background: var(--sun);
+  color: var(--void);
+  text-decoration: none;
+  font-size: 12px;
+  font-weight: 700;
+  padding: 8px 14px;
+  border-radius: 8px;
+  transition: transform 0.2s, box-shadow 0.2s;
+}
+.journal-interactive-btn:hover {
+  transform: translateY(-1px);
+  box-shadow: 0 4px 16px rgba(255, 178, 62, 0.38);
+}
+.journal-interactive-note {
+  font-size: 11.5px;
+  color: var(--dim);
+}
+.journal-qr-link {
+  flex-shrink: 0;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 6px;
+  text-decoration: none;
+  background: #ffffff;
+  border: 2px solid rgba(255, 178, 62, 0.6);
+  border-radius: 10px;
+  padding: 8px 8px 6px;
+  transition: transform 0.2s, box-shadow 0.2s;
+}
+.journal-qr-link:hover {
+  transform: scale(1.04);
+  box-shadow: 0 0 18px rgba(255, 178, 62, 0.45);
+}
+.journal-qr-img {
+  width: 96px;
+  height: 96px;
+  display: block;
+  border-radius: 4px;
+}
+.journal-qr-caption {
+  font-size: 9px;
+  font-weight: 700;
+  letter-spacing: 0.6px;
+  text-transform: uppercase;
+  color: #0c1030;
+  text-align: center;
+  line-height: 1.2;
+}
+
 /* Responsive / Mobile Media Queries for Newsletter Reader */
 .pill-short { display: none; }
 .reader-close-btn, .mobile-nav-arrow { display: none; }
@@ -709,6 +921,27 @@ a:focus-visible,input:focus-visible,button:focus-visible{outline:2px solid var(-
   .journal-takeaway p {
     font-size: 12px;
   }
+  .journal-stats {
+    grid-template-columns: 1fr;
+    gap: 8px;
+  }
+  .journal-guide-grid {
+    grid-template-columns: 1fr;
+    gap: 12px;
+  }
+  .journal-table {
+    font-size: 11.5px;
+    min-width: 460px;
+  }
+  .journal-interactive-card {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 14px;
+    padding: 14px;
+  }
+  .journal-qr-link {
+    align-self: center;
+  }
   .journal-ref-heading {
     font-size: 10px;
   }
@@ -839,7 +1072,7 @@ body { cursor: default; }
 </div>
 <section id="intro"><div class="pin">
 <a href="https://astra-iiitsurat.github.io/Astra-Website/" target="_blank" style="position: relative; z-index: 100;">
-  <img src="logo.jpg" alt="ASTRA Logo" id="intro-logo" style="cursor: pointer;">
+  <img src="logo.webp" alt="ASTRA Logo" id="intro-logo" style="cursor: pointer;">
 </a>
 <h1 id="ttl" class="serif">Perihelion</h1>
 <p id="sub">A monthly letter from the sky. One edition released every month.</p>
@@ -912,7 +1145,7 @@ const RM=matchMedia('(prefers-reduced-motion: reduce)').matches;
 const clamp=(v,a=0,b=1)=>Math.min(b,Math.max(a,v));
 const $=id=>document.getElementById(id);
 const M=[
-["January", "At perihelion, we draw closest to our star, while the Northern Hemisphere sleeps in winter’s cold."],
+["January", "At perihelion, we draw closest to our star, while the Northern Hemisphere sleeps in winter’s cold.", true],
 ["February", "The winter circle climbs high, framing the brightest stars across the crystalline night."],
 ["March", "The sun crosses the celestial equator, balancing the scales of day and night."],
 ["April", "From ancient dust near Lyra, a gentle spring shower spills its light."],
@@ -923,7 +1156,7 @@ const M=[
 ["September", "The light retreats, and day and night meet nearly as equals once more."],
 ["October", "Halley’s ancient dust strikes again, its meteors streaming from the skies of Orion."],
 ["November", "The lion awakens, its starry realm sending meteors across the November sky.", true],
-["December", "Asteroid Phaethon paints the December night with bright, graceful streaks."]
+["December", "Asteroid Phaethon paints the December night with bright, graceful streaks.", true]
 ];
 const eot=d=>{const B=2*Math.PI*(d-81)/365;return 9.87*Math.sin(2*B)-7.53*Math.cos(B)-1.5*Math.sin(B)};
 const dec=d=>23.45*Math.sin(2*Math.PI*(d-81)/365);
@@ -986,7 +1219,7 @@ const DEPARTMENTS = [
         title: "NASA's Swift Telescope Ends Its 22-Year Mission",
         subtitle: "After more than two decades watching powerful cosmic events, Swift has stopped observing.",
         figure: {
-          src: "november/article_swift.png",
+          src: "november/article_swift.webp",
           alt: "Artist's concept of NASA's Swift space telescope in orbit over Earth",
           caption: "Artist's concept of NASA's Swift observatory monitoring high-energy cosmic transients in low Earth orbit. Image credit: NASA."
         },
@@ -1003,7 +1236,7 @@ const DEPARTMENTS = [
         title: "How Webb Sees New Stars Taking Shape",
         subtitle: "A close-up of the N159 star-forming cloud shows how stars shape their surroundings.",
         figure: {
-          src: "november/article_n159.png",
+          src: "november/article_n159.webp",
           alt: "Webb infrared observation of N159 star-forming cloud in the Large Magellanic Cloud",
           caption: "A close-up of the N159 star-forming cloud in the Large Magellanic Cloud observed in infrared by the James Webb Space Telescope. Image credit: ESA/Webb, NASA, CSA."
         },
@@ -1031,7 +1264,7 @@ const DEPARTMENTS = [
         title: "The Black Hole Star",
         subtitle: "The impossible object Webb keeps finding at cosmic dawn, and the mystery of the Little Red Dots",
         figure: {
-          src: "november/article_black_hole_star_gallery.png",
+          src: "november/article_black_hole_star_gallery.webp",
           alt: "A gallery of Little Red Dots seen by Webb: compact, round and distinctly red",
           caption: "Figure 1: A gallery of Little Red Dots seen by Webb: compact, round and distinctly red. Image credit: JWST Survey Cutouts."
         },
@@ -1040,7 +1273,7 @@ const DEPARTMENTS = [
           "The idea now gaining ground is the black hole star: a rapidly growing black hole wrapped in a thick, hot, dense cocoon of gas whose glowing surface acts like the surface of a star. In June 2026, NASA announced the strongest evidence yet, from the deepest spectrum of a Little Red Dot so far, called GLIMPSE-17775, which has more than 40 detected lines that all point to this picture."
         ],
         figure2: {
-          src: "november/article_black_hole_star_spectrum.png",
+          src: "november/article_black_hole_star_spectrum.webp",
           alt: "Webb spectrum of GLIMPSE-17775 showing broad hydrogen line",
           caption: "Figure 2: Webb spectrum of GLIMPSE-17775. The broad hydrogen line matches a model of light scattered through hot, dense gas (blue). Image credit: NASA, ESA, CSA, STScI."
         },
@@ -1061,7 +1294,7 @@ const DEPARTMENTS = [
         title: "From the Ghost Particle to the Gold Medal: The Story of the 2026 Physics Nobel Prize",
         subtitle: "How an Antarctic ice detector opened a new window onto cosmic rays and the violent universe.",
         figure: {
-          src: "november/article_icecube_lab.png",
+          src: "november/article_icecube_lab.webp",
           alt: "The IceCube Laboratory at the South Pole under an aurora and the Milky Way",
           caption: "Figure 1: The IceCube Laboratory at the South Pole under an aurora and the Milky Way. Image credit: IceCube Neutrino Observatory."
         },
@@ -1070,7 +1303,7 @@ const DEPARTMENTS = [
           "Neutrinos are tiny, chargeless particles with almost no mass, and trillions of them pass through your body every second. They rarely collide with anything, so scientists must build enormous detectors to catch even a few. Because they carry no charge, they are not bent by magnetic fields the way cosmic rays are, so they travel almost straight from the violent places where they are born. This is why they are called 'ghostly messengers' from the cosmos."
         ],
         figure2: {
-          src: "november/article_icecube_detector.png",
+          src: "november/article_icecube_detector.webp",
           alt: "How IceCube detects a muon-neutrino track and an electron-neutrino cascade",
           caption: "Figure 2: How IceCube detects a muon-neutrino track and an electron-neutrino cascade inside the Antarctic ice. Illustration credit: Johan Jarnestad / The Royal Swedish Academy of Sciences."
         },
@@ -1101,7 +1334,7 @@ const DEPARTMENTS = [
         kicker: "Research & Image Processing",
         title: "Astronomy Data Needs Better Software Too",
         figure: {
-          src: "november/article_ngc3949.png",
+          src: "november/article_ngc3949.webp",
           alt: "Galaxy NGC 3949 in original and processed forms",
           caption: "Figure 1: A galaxy shown in its original and processed forms, illustrating how image processing can reveal or emphasise astronomical features. Image credit: Tom Caldwell / ESA-Hubble."
         },
@@ -1119,7 +1352,7 @@ const DEPARTMENTS = [
         kicker: "Missions & Observatories",
         title: "Where Does Space Data Come From?",
         figure: {
-          src: "november/article_landsat8.png",
+          src: "november/article_landsat8.webp",
           alt: "Artist rendering of Landsat 8 observing Earth",
           caption: "Figure 2: Artist's rendering of the Landsat 8 satellite observing Earth. Image credit: NASA's Scientific Visualization Studio."
         },
@@ -1150,7 +1383,7 @@ const DEPARTMENTS = [
         title: "NASA Develops Compact Particle Detector for CubeSats",
         subtitle: "Miniaturized sensors enable high-fidelity measurements of energetic particles in space",
         figure: {
-          src: "november/article_real_instrument.png",
+          src: "november/article_real_instrument.webp",
           alt: "The REAL instrument developed for the CubeSat mission",
           caption: "Figure 1: The REAL instrument developed for the CubeSat mission. (a) Instrument inspection before spacecraft integration; (b) REAL instrument showing its sensor apertures and electronics. Image credit: Johns Hopkins APL / Craig Weiman."
         },
@@ -1160,7 +1393,7 @@ const DEPARTMENTS = [
           "Conventional particle detectors on small satellites may have limited viewing directions, restricting their ability to capture the full behaviour of energetic particles. The REAL instrument addresses this challenge through three sensor heads designed to measure different particle energy ranges: a miniature electrostatic analyzer for low-energy particles, and solid-state detectors for medium- and high-energy particles. Together, they provide simultaneous measurements across multiple viewing angles."
         ],
         figure2: {
-          src: "november/article_real_spectrogram.png",
+          src: "november/article_real_spectrogram.webp",
           alt: "Observations from REAL's low-energy electrostatic analyzer",
           caption: "Figure 2: First observations from REAL's low-energy electrostatic analyzer on December 6, 2025. The top spectrogram shows low-energy electrons detected close to Earth's magnetic field direction, while the bottom shows measurements perpendicular to the field. Image credit: NASA / Johns Hopkins APL."
         },
@@ -1177,7 +1410,7 @@ const DEPARTMENTS = [
         title: "Can We Detect Millimetre-Sized Space Debris Without Touching It?",
         subtitle: "Compact LiDAR Technology for Space Debris Detection",
         figure: {
-          src: "november/article_debris.png",
+          src: "november/article_debris.webp",
           alt: "Visualization of orbital debris surrounding Earth viewed from above North Pole",
           caption: "Figure 1: Computer-generated visualization of orbital debris surrounding Earth, viewed from above the North Pole. Dots represent tracked objects (not to scale). Image credit: NASA Orbital Debris Program Office (NASA ODPO)."
         },
@@ -1231,7 +1464,7 @@ const DEPARTMENTS = [
         title: "How Satellites Talk Using Lasers: The Science of Optical Communication",
         subtitle: "From encoded data to a precisely aimed beam of light travelling between spacecraft.",
         figure: {
-          src: "november/article_tbird.jpg",
+          src: "november/article_tbird.webp",
           alt: "NASA TBIRD optical communication payload developed by MIT Lincoln Laboratory",
           caption: "NASA TBIRD (TeraByte InfraRed Delivery) optical communications terminal developed by MIT Lincoln Laboratory, achieving record 200 Gbps space-to-ground optical data downlinks. Photograph credit: MIT Lincoln Laboratory."
         },
@@ -1251,6 +1484,652 @@ const DEPARTMENTS = [
     tags: ["Optical Crosslinks", "Laser Communication", "Astrogate AstroLink", "NASA TBIRD", "OISL", "Ground Stations"]
   }
 ];
+
+const DECEMBER_DEPARTMENTS = [
+  {
+    id: "obs",
+    num: "01",
+    name: "Observational Astronomy",
+    tagline: "Roman Debut & December Sky",
+    leads: "Jainil (Head) &nbsp;|&nbsp; Jal (Co-Head)",
+    summary: "NASA's Nancy Grace Roman Space Telescope unveils its first wide-field infrared views, paired with an all-India sky guide to the Geminids, Cold Supermoon, and Winter Triangle.",
+    articles: [
+      {
+        kicker: "Recent Events & Mission Update",
+        title: "Roman Opens Its Eyes",
+        subtitle: "Seven staggering debut views, one glowing Gum 31 bubble, and a cosmic survey engine built to map the sky 1,000× faster than Hubble.",
+        figure: {
+          src: "december/article_roman_debut.webp",
+          alt: "Roman Carina Nebula Complex (Gum 31) and Sun-Earth L2 orbit schematic",
+          caption: "Left: Roman Carina Nebula Complex (Gum 31). Credit: NASA, STScI, Caltech/IPAC; Processing: J. DePasquale, A. Pagan, R. Hurt, D. Fadda, M. Rizzo. Right: Sun–Earth L2 schematic."
+        },
+        paragraphs: [
+          "On <strong>7 December 2026</strong>, NASA unveiled the first seven views from the <strong>Nancy Grace Roman Space Telescope</strong> (launched <strong>30 August 2026</strong> on a Falcon Heavy). Arriving at Sun–Earth <strong>L2</strong> on <strong>8 December</strong> (~1.5–1.6 million km from Earth), Roman pairs a <strong>2.4-metre mirror</strong> with 18 wide-field detectors (4,000×4,000 px each), capturing <strong>~100× more sky</strong> than Hubble’s or Webb’s infrared cameras per shot and surveying <strong>1,000× faster than Hubble</strong>. October focus tests hit 63 nm RMS—30% sharper than target.",
+          "The sheer scale is historic: Roman’s Carina Nebula mini-mosaic holds <strong>1B+ pixels</strong> (~19,000 sq ly) taken in 9 hours, the LMC core spans 2× tall and 10× wider than a full Moon (2.5 TB, 28 hrs), and the 28-frame Milky Way core holds <strong>300 million stars</strong>. NASA’s largest debut image exceeds <strong>10 billion pixels</strong>—even a 50% downscaled Milky Way file is <strong>48,751×53,910 px</strong>. Its <strong>Coronagraph Instrument</strong> (ESA detectors) also blocked glare from β Carinae to prove planet-imaging tech ahead of early-2027 science operations."
+        ],
+        stats: [
+          { value: "10B+ Pixels", label: "Largest single debut release" },
+          { value: "48,751 × 53,910", label: "Half-res Milky Way file size" },
+          { value: "~1,000× Faster", label: "Wide-sky survey vs. Hubble" }
+        ],
+        table: {
+          title: "Roman vs. JWST & Hubble — Built to Team Up",
+          headers: ["Feature", "Nancy Grace Roman", "James Webb (JWST)", "Hubble (HST)"],
+          rows: [
+            ["Mirror & Orbit", "2.4 m monolithic • Sun–Earth L2", "6.5 m gold segmented • L2", "2.4 m • LEO (~540 km)"],
+            ["Wavelengths", "0.48–2.30 μm (vis–near-IR)", "0.6–28.5 μm (near–mid-IR)", "0.1–2.5 μm (UV–near-IR)"],
+            ["Sky Width (Core)", "~100× FOV • 1,600 ly wide", "Narrow zoom • 50 ly (Sgr C)", "Narrow • 300 ly wide"],
+            ["Best Used For", "Wide maps, dark energy, surveys", "Deep zoom, early galaxies, atmospheres", "UV / optical follow-up"]
+          ]
+        },
+        takeawayLabel: "Look Wider, Look Deeper",
+        keyTakeaway: "Roman casts a vast infrared net to spot supernovae, dark-matter arcs, and exoplanets—then JWST pivots in to zoom deeply and read their light spectrum by spectrum.",
+        references: [
+          { text: "NASA Release 26-101", url: "https://www.nasa.gov/news-release/nasa-releases-first-images-from-nancy-grace-roman-space-telescope/" },
+          { text: "Roman & Webb", url: "https://science.nasa.gov/roman-and-webb/" },
+          { text: "ESA", url: "https://www.esa.int/articles/about-us/directorates/science/first-images-from-roman-space-telescope-unveiled" },
+          { text: "PetaPixel", url: "https://petapixel.com/2026/12/09/see-how-nasas-roman-space-telescope-stacks-up-against-hubble-webb-and-euclid/" }
+        ]
+      },
+      {
+        kicker: "Observational Astronomy & Sky Guide (All India)",
+        title: "India’s December Sky: Geminids, Supermoon & Winter Triangle",
+        subtitle: "Clear post-monsoon skies across India set the stage for the year’s strongest meteor shower, its closest Full Moon, and the Winter Triangle.",
+        figure: {
+          src: "december/article_december_sky.webp",
+          alt: "J2000 star chart showing the Winter Triangle and Geminids radiant from central India alongside a Geminid meteor shower illustration",
+          caption: "Left: J2000 chart facing ESE from central India (23.0° N, 78.5° E, ~22:30 IST, 14 Dec) by ASTRA. Right: Geminid shower illustration."
+        },
+        paragraphs: [
+          "December’s clear post-monsoon air makes it prime stargazing season across <strong>India</strong> (~8° N to ~37° N). By late evening, look east-southeast to spot the <strong>Winter Triangle</strong>—an almost equilateral triangle linking orange supergiant <strong>Betelgeuse</strong> (Orion), blazing blue-white <strong>Sirius</strong> (Canis Major), and yellow-white <strong>Procyon</strong> (Canis Minor). Just north of the triangle sit Gemini’s twin stars, <strong>Castor</strong> and <strong>Pollux</strong>, near the <strong>Geminids</strong> radiant.",
+          "Northern regions (e.g., Ladakh, Himachal, Delhi, Rajasthan) see Gemini and Orion climb high earlier and benefit from long solstice nights, while southern cities (e.g., Bengaluru, Chennai, Kochi) see Sirius ride higher and warmer late-night air. Best dark-sky getaways include <strong>Hanle (Ladakh)</strong>, <strong>Spiti Valley</strong>, <strong>Jaisalmer</strong>, and the <strong>White Rann of Kutch</strong>—just watch out for coastal haze or winter fog across the northern plains."
+        ],
+        guideBox: {
+          title: "December 2026 Sky Guide — All India (IST)",
+          bullets: [
+            "<strong>9 Dec • New Moon (06:21 IST):</strong> Darkest skies for nebulae & Geminids.",
+            "<strong>14–15 Dec • Geminids:</strong> Best Indian window <strong>02:00–03:00 IST on 15 Dec</strong> (~40–50/hr dark sky; ZHR 100+). Peak times vary by source (~13:30 / 19:30 IST on 14 Dec).",
+            "<strong>21–22 Dec • Winter Solstice (02:20 IST, 22 Dec) & Ursids:</strong> Longest night; Ursids modest (~5–10/hr) in moonlight.",
+            "<strong>24 Dec • Cold Supermoon (06:58 IST):</strong> Closest Full Moon of 2026 (~356,740 km); moon meets <strong>Jupiter/Regulus</strong> (27–28 Dec) & <strong>Mars</strong> (28 Dec)."
+          ],
+          tips: [
+            "<strong>Skip city glare:</strong> Even 30–40 km outside town triples visible meteors and stars.",
+            "<strong>Wide view beats optics:</strong> Use naked eyes and a reclining mat for Geminids; binoculars shine on Orion & Pleiades.",
+            "<strong>Fog & dew plan:</strong> Pack warm layers, a dry lens cloth, and red-mode torches across North India."
+          ]
+        },
+        table: {
+          title: "Up Next — 3-Month India Watchlist (Jan–Mar 2027)",
+          headers: ["Event", "Date (IST)", "Prep By", "All-India Visibility & Note"],
+          rows: [
+            ["Venus W. Elongation", "3–4 Jan 2027", "28 Dec", "Brilliant morning star (~47° W, mag −4.3 to −4.5)."],
+            ["Quadrantids Peak", "4 Jan 2027", "28 Dec", "Daylight peak (08:55 / 11:17 IST)—watch <em>pre-dawn 4 Jan</em>."],
+            ["Jupiter at Opposition", "11 Feb (~05:51)", "1 Feb", "<strong>Prime target nationwide.</strong> Mag −2.5 in Leo; up all night."],
+            ["Mars at Opposition", "19 Feb 2027", "5 Feb", "<strong>Prime target nationwide.</strong> Mag −1.2, ~14″ in Leo near Jupiter."]
+          ]
+        },
+        takeawayLabel: "Note for Readers",
+        keyTakeaway: "Confirm any partial India visibility for the 6 Feb annular solar eclipse (favors S. America/Atlantic) and local IST timings for the 20–21 Feb penumbral lunar eclipse. <em>Look up. Ask why. Keep exploring.</em>",
+        references: [
+          { text: "Time and Date", url: "https://www.timeanddate.com/news/astronomy/moon-december-2026" },
+          { text: "Winter Solstice", url: "https://www.timeanddate.com/calendar/winter-solstice.html" },
+          { text: "Stargazing India", url: "https://stargazingindia.com/blog/2026-12-01-december-2026-night-sky-guide---stargazing-india" },
+          { text: "Cold Supermoon", url: "https://www.touptekastro.com/blogs/astronomy-guides/december-cold-moon-supermoon-2026-date-time-and-how-to-see-it" }
+        ]
+      }
+    ],
+    tags: ["Roman Telescope", "Carina Nebula", "Geminids", "Cold Supermoon", "Winter Triangle", "India Sky Guide"]
+  },
+  {
+    id: "astro",
+    num: "02",
+    name: "Astrophysics & Research",
+    tagline: "Laser Fusion & Primordial Black Holes",
+    leads: "Aditya (Head) &nbsp;|&nbsp; Mridul (Co-Head)",
+    summary: "From recreating stellar fusion conditions inside high-energy laser facilities on Earth to hunting atom-sized primordial black holes that could explode stars from within.",
+    articles: [
+      {
+        kicker: "Astrophysics • Nuclear & Plasma Physics",
+        title: "How Can We Study a Star on Earth?",
+        subtitle: "LASER FUSION: RECREATING STELLAR CONDITIONS IN THE LAB",
+        figure: {
+          src: "december/article_nif_fusion.webp",
+          alt: "A technician at work inside the laser system of the National Ignition Facility (NIF)",
+          caption: "Figure 1: A technician at work inside the laser system of the National Ignition Facility (NIF). Image Credit: Lawrence Livermore National Laboratory."
+        },
+        paragraphs: [
+          "Imagine trying to find out what happens deep inside a star. Its light tells us only part of the story, and no one can travel to its core to take measurements. So how can scientists study the reactions that power stars and create the elements?",
+          "The answer is <strong>Laser Fusion</strong>.",
+          "Powerful lasers are fired at a tiny fuel capsule, which briefly implodes to form a hot, dense plasma similar to that in stars. Specialised detectors then record the particles and radiation released by the fusion reactions.",
+          "Researchers led by Maria Gatu Johnson at MIT’s Plasma Science and Fusion Center use the OMEGA laser facility and the National Ignition Facility (NIF). Their work includes studying <em>helium-3 fusion</em> in the Sun, preparing for experiments on the carbon-nitrogen-oxygen cycle of larger stars, and finding ways to slow neutrons to study how heavy elements form.",
+          "The measurements are difficult. A NIF experiment lasts only a few nanoseconds, signals must be separated from noise, and in very dense plasma, charged particles cannot escape to the detectors.",
+          "This research combines nuclear physics, plasma physics, laser technology and instrument design. It could improve models of how stars evolve and produce elements."
+        ],
+        didYouKnow: "Electrons in a plasma partly reduce the repulsion between nuclei, making fusion more likely. This is called electron screening.",
+        references: [
+          { text: "MIT News, “From Earth, a new view of the universe,” 11 December 2026", url: "https://news.mit.edu/2026/from-earth-new-view-of-universe-1211" },
+          { text: "Plasma Physics and Controlled Fusion, review by M. Gatu Johnson and colleagues", url: "https://iopscience.iop.org/article/10.1088/1361-6587/ae49f8" },
+          { text: "University of Rochester, “OMEGA Laser Facility”", url: "https://www.lle.rochester.edu/omega-laser-facility/" }
+        ]
+      },
+      {
+        kicker: "Astrophysics • Dark Matter & Relativity",
+        title: "How Could We Find a Tiny Black Hole?",
+        subtitle: "PRIMORDIAL BLACK HOLES: THE PARASITES THAT EXPLODE STARS",
+        figure: {
+          src: "december/article_primordial_bh.webp",
+          alt: "Simulation of jets launched by a black hole inside a star",
+          caption: "Figure 1: Jets launched by a black hole inside a star, the process that would ultimately explode it. Image Credit: Courtesy of the researchers, via MIT News."
+        },
+        paragraphs: [
+          "Imagine a black hole as small as an atom, yet as heavy as an asteroid. It may have formed a fraction of a second after the Big Bang and could still be drifting through space today. It is far too small to see directly, so how could we ever know it exists?",
+          "The answer may lie in an <strong>Exploding Star</strong>.",
+          "Physicists at MIT and their collaborators used calculations and three-dimensional simulations to study this scenario. A single star cannot trap a passing primordial black hole on its own, but the added pull of a companion star or planet can. Friction then shrinks the black hole’s orbit over thousands to millions of years until it settles in the star’s core.",
+          "There it feeds on the star from within, consuming about 1% of its mass in several million years. If the star spins fast enough, the infalling gas forms a <em>rotating disk</em> around the black hole. The twisted magnetic field then powers strong jets that tear the star apart within seconds to dozens of seconds.",
+          "Explosion is not the only possible ending. If the black hole feeds slowly and no disk forms, it may instead consume the star quietly.",
+          "The explosion should first release X-rays and gamma rays, followed by optical and infrared light and later radio waves. Current telescopes could detect it, even many galaxies away. However, other cosmic events can produce similar flashes, so more clues would be needed to confirm the cause.",
+          "This study brings together general relativity, hydrodynamics, stellar evolution and particle physics. It offers a new way to test whether primordial black holes make up part of dark matter."
+        ],
+        didYouKnow: "The smallest primordial black holes should already have evaporated through Hawking radiation.",
+        references: [
+          { text: "MIT News, “If tiny ‘primordial’ black holes exist, here’s how we might find them,” 19 November 2026", url: "https://news.mit.edu/2026/if-tiny-primordial-black-holes-exist-heres-how-we-might-find-them-1119" },
+          { text: "The Astrophysical Journal, “The Life and Death of Stars that Capture Primordial Black Holes”", url: "https://iopscience.iop.org/article/10.3847/1538-4357/aeb7e1" },
+          { text: "New Scientist, “An atom-sized black hole could force an entire star to explode”", url: "https://www.newscientist.com/article/2600427-an-atom-sized-black-hole-could-force-an-entire-star-to-explode/" },
+          { text: "Phys.org, “What happens to a star that captures a primordial black hole?,” June 2026", url: "https://phys.org/news/2026-06-star-captures-primordial-black-hole.html" }
+        ]
+      }
+    ],
+    tags: ["Laser Fusion", "NIF", "OMEGA", "Electron Screening", "Primordial Black Holes", "Dark Matter"]
+  },
+  {
+    id: "data",
+    num: "03",
+    name: "Space Data & Software",
+    tagline: "Rubin Big Data & Radio Interferometry",
+    leads: "Yash (Head)",
+    summary: "From the Vera C. Rubin Observatory's real-time LSST alert pipelines to interferometry and CASA imaging software at ALMA.",
+    articles: [
+      {
+        kicker: "Survey Pipelines • Big Data",
+        title: "Vera C. Rubin Observatory: Transforming Astronomy Through Big Data",
+        figure: {
+          src: "december/article_rubin_observatory.webp",
+          alt: "Vera C. Rubin Observatory at twilight on Cerro Pachón, Chile",
+          caption: "Figure 1: Vera C. Rubin Observatory at twilight on Cerro Pachón, Chile. Credit: NSF–DOE Vera C. Rubin Observatory/NOIRLab/SLAC/AURA."
+        },
+        paragraphs: [
+          "Modern astronomy has entered an era in which discovering the secrets of the universe depends as much on software as it does on telescopes. A remarkable example is the Vera C. Rubin Observatory, located on Cerro Pachón in Chile. The observatory released its first public images on 23 June 2025, began streaming alerts in February 2026, started its ten-year Legacy Survey of Space and Time (LSST) on 30 June 2026, and was officially inaugurated on 11 December 2026.",
+          "The LSST is now repeatedly surveying the southern sky and producing a vast collection of images and measurements. These observations are helping scientists study distant galaxies, discover asteroids, investigate dark matter, and understand how the universe changes over time. Collecting images, however, is only the beginning. The data must be carefully processed before it can be used for scientific research.",
+          "The observatory uses the open-source LSST Science Pipelines to calibrate images, correct instrumental effects, measure objects, and identify changes in the sky. Its prompt-processing system analyses new observations and generates alerts for changing or newly detected sources.",
+          "Such alerts can direct astronomers towards events that may need rapid follow-up observations.",
+          "The Rubin Observatory demonstrates how modern astronomy combines observational science with computer science and large-scale data engineering. Its survey is providing researchers with a detailed, time-lapse view of the changing universe and creating new opportunities for discoveries."
+        ],
+        references: [
+          { text: "Rubin Observatory, First Imagery from Rubin Observatory (23 June 2025)", url: "https://rubinobservatory.org/news/first-imagery-rubin" },
+          { text: "Rubin Observatory, Early Science Program (alert stream began February 2026)", url: "https://rubinobservatory.org/for-scientists/resources/early-science" },
+          { text: "Rubin Observatory, LSST Begins (30 June 2026)", url: "https://rubinobservatory.org/news/action-rubin-lsst-begins" },
+          { text: "Rubin Observatory, Official Inauguration (11 December 2026)", url: "https://rubinobservatory.org/news/rubin-inauguration" },
+          { text: "NOIRLab, Rubin Observatory at Twilight (image and credit)", url: "https://noirlab.edu/public/images/noirlab2327c" }
+        ]
+      },
+      {
+        kicker: "Radio Interferometry • Signal Processing",
+        title: "Radio Astronomy: Listening to the Invisible Universe",
+        figure: {
+          src: "december/article_alma_receivers.webp",
+          alt: "Inside an ALMA antenna dish showing the secondary reflector and circular receiver windows",
+          caption: "Figure 2: Inside an ALMA antenna: the receiver assembly detects millimetre and submillimetre radiation. Credit: S. Otárola/ESO."
+        },
+        paragraphs: [
+          "When we look at the night sky, we see stars, planets, and galaxies through visible light. Yet the universe emits radiation across a much wider range of wavelengths. Radio astronomy allows scientists to study radio waves from celestial objects, revealing information that ordinary optical observations cannot provide.",
+          "Radio telescopes use antennas to collect radio signals from space. These signals can come from objects such as pulsars, galaxies, and clouds of gas and dust where stars form. One major radio observatory is the Atacama Large Millimeter/submillimeter Array (ALMA), located on the Chajnantor Plateau in Chile.",
+          "A key technique used in radio astronomy is <em>interferometry</em>. Instead of relying on one enormous dish, an array of antennas observes the same source and combines the signals they receive. By carefully comparing the signals, computers can reconstruct detailed images of astronomical objects. The distance between antennas helps determine the detail that the array can resolve.",
+          "Software is essential throughout this process. Astronomers use tools such as CASA (Common Astronomy Software Applications) to calibrate observations, correct measurement errors, and produce images from raw data. These steps help transform faint, noisy measurements into useful scientific information.",
+          "Radio astronomy shows that exploring the universe is not only about building larger telescopes. It also depends on algorithms, signal processing, and powerful computing systems that can interpret signals invisible to the human eye."
+        ],
+        references: [
+          { text: "ALMA Observatory, How ALMA Works", url: "https://www.almaobservatory.org/en/about-alma/how-alma-works/" },
+          { text: "European Southern Observatory, ALMA and Interferometry", url: "https://www.eso.org/public/teles-instr/alma/interferometry/" },
+          { text: "National Radio Astronomy Observatory, CASA", url: "https://casa.nrao.edu/" },
+          { text: "European Southern Observatory, The Many Eyes of ALMA (image, description and credit)", url: "https://www.eso.org/public/images/potw2517a/" }
+        ]
+      }
+    ],
+    tags: ["Vera C. Rubin", "LSST", "Alert Pipelines", "ALMA", "Interferometry", "CASA"]
+  },
+  {
+    id: "tech",
+    num: "04",
+    name: "Astro-Tech & Instrumentation",
+    tagline: "Seeing Earth & Guiding Satellites",
+    leads: "Aryan (Head) &nbsp;|&nbsp; Pratik (Co-Head)",
+    summary: "Exploring the dual-frequency radar aboard NISAR and the optical star trackers that keep spacecraft accurately oriented in space.",
+    articles: [
+      {
+        kicker: "Satellite Technology • ISRO and NASA",
+        title: "NISAR: A New Eye in the Sky for Monitoring Earth",
+        subtitle: "A New Perspective on Earth - Seeing the Invisible",
+        figure: {
+          src: "december/article_nisar.webp",
+          alt: "Artist's illustration of the NISAR satellite with its deployable radar antenna",
+          caption: "Figure 1: Artist’s illustration of the NISAR satellite with its deployable radar antenna on NASA-ISRO Satellite in Full ‘Bloom’. Image Credit: NASA/JPL-Caltech."
+        },
+        paragraphs: [
+          "What if we could detect tiny movements in Earth’s surface, monitor melting glaciers and observe changes in forests, even through thick clouds or during the night? This is exactly what the NISAR (NASA-ISRO Synthetic Aperture Radar) mission aims to achieve.",
+          "Launched on 30 July 2025 aboard ISRO’s GSLV-F16 rocket, NISAR is a joint Earth-observation mission developed by NASA and ISRO. Its most remarkable feature is its dual-frequency Synthetic Aperture Radar (SAR) system.",
+          "NASA contributed the L-band radar, while ISRO developed the S-band radar. These instruments use microwave signals to observe Earth’s surface. Unlike conventional optical cameras, radar can collect data regardless of sunlight and through most cloud cover.",
+          "Another important innovation is its 12-metre deployable reflector antenna and SweepSAR technology, which enable wide-area imaging with high spatial resolution. Operating in a Sun-synchronous orbit approximately 747 km above Earth, NISAR provides systematic observations on a 12-day repeat cycle.",
+          "Its applications include monitoring earthquakes, landslides, agricultural changes, soil moisture, glaciers and forest ecosystems. It can also detect subtle ground deformation, helping researchers better understand natural hazards.",
+          "NISAR demonstrates how radar systems, antenna engineering, microwave electronics, signal processing and satellite communication work together to solve real-world problems."
+        ],
+        takeawayLabel: "Did You Know?",
+        keyTakeaway: "NISAR is the first spaceborne mission to use both L-band and S-band SAR instruments.",
+        references: [
+          { text: "ISRO, “NISAR Mission”", url: "https://www.isro.gov.in/Mission_GSLVF16_NISAR_Home.html" },
+          { text: "NASA, “NISAR Mission Overview”", url: "https://science.nasa.gov/mission/nisar/" },
+          { text: "NASA, “About the NISAR Satellite”", url: "https://science.nasa.gov/mission/nisar/about-the-satellite/" }
+        ]
+      },
+      {
+        kicker: "Space Instrumentation",
+        title: "How Does a Satellite Know Its Location?",
+        subtitle: "STAR TRACKERS: THE EYES THAT GUIDE SATELLITES",
+        figure: {
+          src: "december/article_star_tracker.webp",
+          alt: "The TESS flight star tracker provided by DTU Space for Orbital ATK",
+          caption: "Figure 1: The TESS flight star tracker, provided by DTU Space for Orbital ATK, will monitor relative locations of stars and tell the spacecraft where it’s pointing. Image Credit: Orbital ATK."
+        },
+        paragraphs: [
+          "Imagine a satellite travelling thousands of kilometres above Earth. It needs to point its camera towards a specific location, align its antenna with Earth, or orient its solar panels towards the Sun. But how does it know which direction it is facing without familiar landmarks?",
+          "The answer is a <strong>Star Tracker</strong>.",
+          "A star tracker is an optical navigation instrument that captures images of stars using a sensitive camera. Its onboard processor identifies patterns of stars and compares their positions with a preloaded star catalogue. By matching these patterns, it calculates the satellite’s orientation, also known as <em>attitude determination</em>.",
+          "This information is combined with data from gyroscopes and inertial measurement units (IMUs) to provide reliable orientation estimates. The spacecraft’s control system can then use reaction wheels or other actuators to correct its orientation.",
+          "Star trackers are essential for Earth-observation satellites, space telescopes and deep-space missions, where precise pointing is critical. However, challenges such as sunlight glare, sensor noise and rapid spacecraft rotation can affect their accuracy.",
+          "Star trackers bring together optics, image processing, embedded systems, algorithms and control engineering, making them an excellent example of multidisciplinary space technology."
+        ],
+        takeawayLabel: "Did You Know?",
+        keyTakeaway: "Star trackers can determine spacecraft orientation without relying on GPS signals.",
+        references: [
+          { text: "NASA, “Mission Dispatch: Tracking the Stars”", url: "https://science.nasa.gov/missions/europa-clipper/mission-dispatch-tracking-the-stars/" },
+          { text: "NASA, “Guidance, Navigation and Control”", url: "https://www.nasa.gov/smallsat-institute/sst-soa/guidance-navigation-and-control/" },
+          { text: "NASA/JPL-Caltech, “Star Tracker Integration”", url: "https://www.jpl.nasa.gov/images/pia26562-star-trackers-for-europa-clipper/" }
+        ]
+      }
+    ],
+    tags: ["NISAR", "ISRO & NASA", "Synthetic Aperture Radar", "SweepSAR", "Star Trackers", "Attitude Determination"]
+  },
+  {
+    id: "sat",
+    num: "05",
+    name: "Satellite & Communication",
+    tagline: "NavIC & Indian Spaceflight 2026",
+    leads: "Namya (Head) &nbsp;|&nbsp; Hiren (Co-Head)",
+    summary: "NVS-03 restores India’s NavIC constellation to four operational satellites, alongside a year-end roundup of Gaganyaan G1, PSLV, EOS-05, Skyroot’s Vikram-I, and India’s launch-pad expansion.",
+    articles: [
+      {
+        kicker: "Navigation • Top Story",
+        title: "NVS-03 Goes Live: NavIC Is Back to Four Satellites",
+        figure: {
+          src: "december/article_nvs03_gslv_f18.webp",
+          alt: "GSLV-F18 carrying NVS-03 on the Second Launch Pad at Satish Dhawan Space Centre, Sriharikota",
+          caption: "GSLV-F18 carrying NVS-03 on the Second Launch Pad at Satish Dhawan Space Centre, Sriharikota (Credit: ISRO)."
+        },
+        paragraphs: [
+          "On <strong>4 December 2026</strong>, ISRO announced that <strong>NVS-03</strong> had completed in-orbit testing and entered operational service on <strong>3 December 2026</strong>. Positioned in geosynchronous orbit at <strong>111.75° East</strong>, the spacecraft restores India’s regional navigation constellation, <strong>NavIC</strong>, to <strong>four operational satellites</strong> for Position, Navigation, and Timing (PNT) services.",
+          "NVS-03 lifted off on <strong>30 October 2026</strong> aboard <strong>GSLV-F18</strong>—the 20th flight of India’s Geosynchronous Satellite Launch Vehicle—from the Second Launch Pad at Satish Dhawan Space Centre, Sriharikota. Weighing roughly <strong>2,250 kg</strong> at launch, it is the third spacecraft in the five-satellite second-generation <strong>NVS series (NVS-01 to NVS-05)</strong>. Its success was especially vital after <strong>NVS-02</strong> could not raise its orbit because its oxidiser valves failed to open. With NVS-03 healthy on station and <strong>NVS-04</strong> and <strong>NVS-05</strong> in the pipeline, NavIC’s coverage spans India’s landmass and a region extending <strong>1,500 km</strong> beyond its borders.",
+          "<strong>New signals and homegrown precision:</strong> Alongside the legacy <strong>L5</strong> and <strong>S-band</strong> signals, NVS-03 broadcasts the civilian <strong>L1 band</strong>—the primary frequency used by consumer GPS chips—making it far easier for everyday smartphones, wearables, and vehicle trackers to adopt NavIC and interoperate with GPS, GLONASS, Galileo, and BeiDou. NavIC provides both an open <strong>Standard Positioning Service (SPS)</strong> for civilian users (transportation, maritime, aviation, precision agriculture, and disaster response) and an encrypted <strong>Restricted Service (RS)</strong> for authorised strategic users. Onboard, NVS-03 pairs procured atomic clocks with an <strong>indigenous Rubidium atomic clock</strong> developed at ISRO’s Space Applications Centre in Ahmedabad.",
+          "<strong>Why it matters:</strong> A full 3D position fix requires signals from at least four satellites—three to solve for location and a fourth to correct the receiver’s clock error. Because radio signals travel at the speed of light, timing is everything: a clock drift of just <strong>one microsecond</strong> translates into roughly <strong>300 metres</strong> of position error on the ground."
+        ],
+        references: [
+          { text: "ISRO, Update on GSLV-F18/NVS-03 Mission (4 Dec 2026)", url: "https://www.isro.gov.in/Update_on_GSLV_F18_NVS_03.html" },
+          { text: "ISRO, GSLV-F18/NVS-03 Mission", url: "https://www.isro.gov.in/Mission_GSLVF18.html" },
+          { text: "PIB, GSLV-F18/NVS-03 Factsheet (1 Nov 2026)", url: "https://www.pib.gov.in/FactsheetDetails.aspx?Id=151153&reg=3&lang=1" },
+          { text: "Image — GSLV-F18 / NVS-03 Pre-Launch (ISRO, Wikimedia Commons)", url: "https://commons.wikimedia.org/wiki/File:GSLV-F18%E2%80%93NVS-03_Mission_-_Pre-Launch_Image_05.webp" }
+        ]
+      },
+      {
+        kicker: "Launch Pad Watch • Launches",
+        title: "Gaganyaan G1, PSLV and a Busy Year for Indian Spaceflight",
+        figure: {
+          src: "december/article_gaganyaan_module.webp",
+          alt: "Gaganyaan Crew Module structure during integration and testing",
+          caption: "Gaganyaan Crew Module structure during integration and testing (Credit: ISRO)."
+        },
+        paragraphs: [
+          "India’s 2026 launch calendar combined historic milestones—from a private orbital breakthrough to geosynchronous Earth imaging—with crucial engineering recoveries that set up a packed 2027.",
+          "<strong>Gaganyaan G1 shifts to Q1 2027:</strong> India’s first uncrewed orbital test flight, <strong>Gaganyaan G1</strong>, will fly the half-humanoid robot <strong>Vyommitra</strong> aboard the human-rated <strong>HLVM3</strong> rocket from Sriharikota to validate the orbital module, life support, atmospheric re-entry, parachutes, and sea recovery end to end. While earlier targeted for late 2026, the government informed the Lok Sabha on <strong>23 December 2026</strong> that G1 is now officially targeted for <strong>Q1 2027 (January–March 2027)</strong> as ISRO completes final simulations and dynamic validation. Key hardware cleared late-year milestones: ISRO successfully air-drop tested a new main-parachute design on <strong>15 December 2026</strong> and finished developing the 6-tonne <strong>Crew Module Uprighting System (CMUS)</strong> for ocean splashdown on <strong>20 December 2026</strong>. India’s first crewed flight (<strong>H1</strong>), following three uncrewed tests (G1, G2, and G3), is now targeted by <strong>2028</strong>.",
+          "<strong>PSLV prepares to return to flight:</strong> ISRO’s veteran workhorse suffered two back-to-back setbacks linked to anomalies in its solid-fuelled third stage (<strong>PS3</strong>)—<strong>PSLV-C61</strong> on <strong>18 May 2025</strong> (carrying EOS-09) and <strong>PSLV-C62</strong> on <strong>12 January 2026</strong> (carrying EOS-N1 <em>Anvesha</em> and co-passengers). On <strong>12 November 2026</strong>, ISRO completed a successful ground static test of an upgraded PS3 stage with modified nozzle and seal hardware at Sriharikota. ISRO is targeting an <strong>early 2027</strong> return to flight, paving the way for <strong>PSLV-N1</strong>—the first industry-built PSLV manufactured by the <strong>HAL–L&amp;T consortium</strong>—in <strong>Q1 2027</strong>.",
+          "<strong>EOS-05 (4 September 2026):</strong> Launched aboard <strong>GSLV-F17</strong> (the 19th GSLV flight) into Sub-Geosynchronous Transfer Orbit, <strong>EOS-05</strong> completed its third and final orbit-raising burn on <strong>7 September 2026</strong> to reach an operational orbit near 34,903 km × 35,884 km. It is <strong>India’s first Earth-observation imaging satellite in geosynchronous orbit</strong>, enabling continuous regional monitoring.",
+          "<strong>Vikram-I (18 July 2026):</strong> Hyderabad-based <strong>Skyroot Aerospace</strong> made history with <em>Mission Aagaman</em>, launching its four-stage <strong>Vikram-I</strong> rocket (three solid stages—Kalam-1200, Kalam-250, Kalam-100—plus a liquid fourth stage powered by Raman engines) from Sriharikota at 12:05:30 IST. Reaching low Earth orbit on its maiden orbital attempt, Vikram-I injected two satellites (<strong>SCOPE</strong> and Grahaa Space’s <strong>SOLARAS S3</strong>) with ISRO and IN-SPACe support—marking <strong>India’s first private orbital launch from Indian soil</strong> and making India the third country with private orbital launch capability after the United States and China.",
+          "<strong>Looking ahead to 2029:</strong> On <strong>25 October 2026</strong>, ISRO Chairman <strong>V. Narayanan</strong> announced plans for <strong>four functional launch pads by 2029</strong>, expanding beyond Sriharikota’s two existing orbital pads to include a dedicated 2,000-acre <strong>Small Satellite Launch Vehicle (SSLV)</strong> complex at <strong>Kulasekarapattinam</strong> in Tamil Nadu’s Thoothukudi district."
+        ],
+        references: [
+          { text: "PIB / Department of Space, 2026 Year-End Highlights (17 Dec 2026)", url: "https://www.pib.gov.in/PressReleaseDetail.aspx?PRID=2350944&reg=1&lang=1" },
+          { text: "ISRO, GSLV-F17/EOS-05 Mission", url: "https://www.isro.gov.in/Mission_GSLVF17.html" },
+          { text: "SatelliteTracker.in, Gaganyaan G1 Status & Lok Sabha Update", url: "https://www.satellitetracker.in/gaganyaan-tracker" },
+          { text: "DeepTech India, PSLV Return to Flight & PS3 Static Test (2 Dec 2026)", url: "https://thedeeptech.in/article/isro-targets-a-january-2027-return-to-flight-for-the-pslv-after-two-third-stage-failures" },
+          { text: "The Indian Express, PSLV-N1 Maiden Launch Timeline (24 Nov 2026)", url: "https://indianexpress.com/article/india/isro-pslv-n1-maiden-launch-delayed-10975644/" },
+          { text: "The New Indian Express, Four Launch Pads by 2029 (25 Oct 2026)", url: "https://www.newindianexpress.com/india/2026/Oct/25/isro-plans-four-operational-launch-pads-by-2029-says-chairman-v-narayanan" }
+        ]
+      }
+    ],
+    tags: ["NVS-03", "NavIC", "GSLV-F18", "Gaganyaan G1", "PSLV", "EOS-05", "Vikram-I"]
+  }
+];
+
+const JANUARY_DEPARTMENTS = [
+  {
+    id: "obs",
+    num: "01",
+    name: "Observational Astronomy",
+    tagline: "BepiColombo & Winter Sky Tour",
+    leads: "Jainil (Head) &nbsp;|&nbsp; Jal (Co-Head)",
+    summary: "ESA and JAXA’s BepiColombo splits into twin orbiters at Mercury, paired with a Surat winter sky tour featuring Orion, M42, and ASTRA’s live India Observable Sky Atlas.",
+    articles: [
+      {
+        kicker: "Recent Events & Mission Update",
+        title: "Two Spacecraft at Mercury",
+        subtitle: "After eight years and nine planetary flybys, ESA and JAXA’s BepiColombo enters twin-orbiter science prep around Mercury after its historic December split.",
+        figure: {
+          src: "january/article_bepicolombo.webp",
+          alt: "BepiColombo dual-orbiter illustration and Mercury dual-orbit arrival sequence schematic",
+          caption: "Left: BepiColombo dual-orbiter illustration (ESA/ATG Medialab). Right: Dual polar/elliptical orbit schematic."
+        },
+        paragraphs: [
+          "On the night of <strong>9–10 December 2026</strong>, ESA’s <strong>Mercury Planetary Orbiter (MPO)</strong> and JAXA’s <strong>Mercury Magnetospheric Orbiter (Mio)</strong> cleanly separated around Mercury—making <strong>BepiColombo</strong> the first mission in history to study the innermost planet with <strong>two spacecraft simultaneously</strong>. Following an eight-year voyage and <strong>nine gravity-assist flybys</strong>, the stack shed its transfer module on <strong>3 September 2026</strong> and braked into Mercury’s elliptical orbit on <strong>21 November 2026</strong>.",
+          "Reaching Mercury is deceptively hard: because the Sun’s gravity dominates just ~60 million km away, spacecraft must continually bleed off speed to be captured by Mercury’s tiny gravitational well. Over the next three months, MPO will lower into its final polar science orbit by <strong>March 2027</strong> (note: during the <strong>16 December 2026</strong> separation attempt of Mio’s MOSIF sunshield, follow-up ESA data analysis showed the sunshield remained attached to MPO; the spacecraft is safe and engineers are assessing next steps), before both craft begin full joint science in <strong>April 2027</strong> to map Mercury’s cratered crust, iron-rich interior, and offset magnetic field."
+        ],
+        stats: [
+          { value: "8 Years", label: "Inner Solar System cruise" },
+          { value: "9 Flybys", label: "Gravity assists to slow down" },
+          { value: "2 Orbiters", label: "MPO + Mio in tandem" }
+        ],
+        table: {
+          title: "Mercury Missions Compared — Five Decades of Progress",
+          headers: ["Mission", "Agencies & Dates", "Orbit Mode", "Key Scientific Goal"],
+          rows: [
+            ["Mariner 10", "NASA • 1974–75", "3 close flybys", "First close-ups; mapped ~45% of surface"],
+            ["MESSENGER", "NASA • 2011–15", "Single orbiter", "Global map & polar water-ice evidence"],
+            ["BepiColombo", "ESA / JAXA • 2026+", "Dual (MPO + Mio)", "Surface geology + simultaneous magnetosphere"]
+          ]
+        },
+        takeawayLabel: "Why Two Orbiters Matter",
+        keyTakeaway: "While MPO flies close to map craters and surface composition, Mio sweeps higher through the solar wind—separating sudden space-weather storms from changes inside Mercury’s own magnetic field. (Also on watch this month: ESA’s Hera mission at asteroids Didymos & Dimorphos is due to deploy two CubeSats, Juventas and Milani, in January 2027 after arriving in November 2026.)",
+        references: [
+          { text: "ESA BepiColombo", url: "https://www.esa.int/articles/about-us/directorates/science/bepicolombo/latest-updates-bepicolombo-s-arrival-at-mercury" },
+          { text: "DLR", url: "https://www.dlr.de/en/latest/news/2026/bepicolombo-arrives-at-mercury-next-the-two-orbiters-separate" },
+          { text: "Eos (AGU)", url: "https://eos.org/research-and-developments/bepicolombo-arrives-at-mercury" }
+        ]
+      },
+      {
+        kicker: "Observational Astronomy & Sky Guide",
+        title: "Your First Winter Sky Tour: Let Orion Be Your Guide",
+        subtitle: "January gives Surat its clearest winter nights—learn one constellation and unlock half the sky above campus.",
+        figure: {
+          src: "january/article_january_sky.webp",
+          alt: "J2000 star chart facing South from Surat showing Orion, Sirius, Aldebaran, and the Orion Nebula alongside an M42 image",
+          caption: "Left: J2000 star chart facing South from Surat (~22:00 IST, mid-Jan) by ASTRA. Right: Orion Nebula (M42)."
+        },
+        paragraphs: [
+          "From Surat (21.27° N, 72.95° E), <strong>Orion the Hunter</strong> stands high in the south on clear January evenings—the easiest signpost for beginners. Spot <strong>Orion’s Belt</strong>, three blue-white stars in a crisp row (Mintaka, Alnilam, Alnitak). Trace that line down-left to reach <strong>Sirius</strong>, the brightest star in the night sky; follow it up-right to find orange <strong>Aldebaran</strong> in Taurus’s Hyades V and the misty <strong>Pleiades (M45)</strong>.",
+          "Compare Orion’s opposite corners: cool red-orange supergiant <strong>Betelgeuse</strong> on the upper-left shoulder versus blazing blue-white <strong>Rigel</strong> on the lower-right foot—star colour shows temperature directly (red is cooler, blue is hotter). Below the Belt hangs a faint vertical “sword” whose fuzzy middle point is the <strong>Orion Nebula (M42)</strong>, an active star-forming cloud visible to the naked eye from dark skies and crisp in binoculars—a closer cousin to November’s N159 feature and one of Roman’s debut mosaics."
+        ],
+        guideBox: {
+          title: "January 2027 Sky Guide — Surat, Gujarat (IST)",
+          bullets: [
+            "<strong>3–4 Jan • Venus:</strong> Greatest W. elongation (~47°, mag −4.3 to −4.5), half-lit before dawn.",
+            "<strong>4 Jan • Quadrantids:</strong> Peak <strong>08:55 IST (IMO)</strong> / ~11:17 IST (alternate window)—daylight here. Watch <em>pre-dawn 4 Jan</em>.",
+            "<strong>8 Jan • New Moon (01:54 IST):</strong> Best dark weekend for M42 & M45.",
+            "<strong>22 Jan • Full Moon (17:47 IST, Wolf Supermoon):</strong> Great for lunar craters (washes out nebulae)."
+          ],
+          tips: [
+            "<strong>Dark adaptation:</strong> Wait 15–20 min; use dim red or lowest phone brightness.",
+            "<strong>Binoculars first:</strong> Easier to aim and sharp for both M42 and the Pleiades.",
+            "<strong>Winter dew:</strong> Pack a dry lens cloth and keep white torches off."
+          ]
+        },
+        interactiveCard: {
+          kicker: "Interactive Feature • All 28 States & 8 UTs",
+          title: "India Observable Sky Atlas — 2027 Almanac",
+          desc: "Travelling home or observing outside Surat? Explore ASTRA’s live <strong>India Observable Sky Atlas</strong> for all 12 months of 2027—pick any state or UT on the interactive D3 map for IST-timed events, moon phases, calculated meridian altitudes, dark-sky hubs, regional notes, and shareable deep links.",
+          ctaLabel: "Open Sky Atlas →",
+          note: "No app needed • Light & Dark mode • Mobile friendly",
+          url: "https://sky-atlas-astra.netlify.app",
+          qrSrc: "january/qr_sky_atlas.webp",
+          qrAlt: "QR code to open ASTRA India Observable Sky Atlas (2027)",
+          qrCaption: "Scan or Click\nSky Atlas • 2027"
+        },
+        takeawayLabel: "Coming Up in February 2027",
+        keyTakeaway: "Mark your calendar for <strong>Jupiter at opposition (11 Feb, ~05:51 IST, mag −2.5 to −2.6)</strong> and <strong>Mars at opposition (19 Feb, mag −1.2, ~13.8″ disc)</strong>—both bright in Leo and prime targets across India. Eclipses: the <strong>6 Feb annular solar eclipse</strong> is <em>not visible from India</em>; the <strong>21 Feb penumbral lunar eclipse</strong> is visible pre-dawn across India (<strong>02:42–06:43 IST</strong>, max <strong>04:42 IST</strong>; subtle shading).",
+        references: [
+          { text: "ASTRA India Observable Sky Atlas (Live App)", url: "https://sky-atlas-astra.netlify.app" },
+          { text: "TheSkyLive", url: "https://theskylive.com/moon-calendar?year=2027&month=01" },
+          { text: "EarthSky", url: "https://earthsky.org/astronomy-essentials/everything-you-need-to-know-quadrantid-meteor-shower/" },
+          { text: "In-The-Sky.org", url: "https://in-the-sky.org/news.php?id=20270103_11_102" },
+          { text: "NASA Roman L2", url: "https://science.nasa.gov/blogs/roman/2026/12/11/nasas-roman-completes-orbital-insertion-burn-arrives-at-l2/" },
+          { text: "ESA/Webb N159", url: "https://esawebb.org/images/potm2610a/" }
+        ]
+      }
+    ],
+    tags: ["BepiColombo", "Mercury", "Orion & M42", "Quadrantids", "Wolf Supermoon", "Sky Atlas 2027"]
+  },
+  {
+    id: "astro",
+    num: "02",
+    name: "Astrophysics & Research",
+    tagline: "Coming Soon",
+    leads: "Aditya (Head) &nbsp;|&nbsp; Mridul (Co-Head)",
+    summary: "Placeholder section for the January edition of Astrophysics & Research. Articles will be added here soon.",
+    highlights: [
+      {
+        title: "January Feature — Placeholder",
+        desc: "Content for Astrophysics & Research in the January edition is currently in progress."
+      },
+      {
+        title: "Research Spotlight",
+        desc: "Space reserved for upcoming astrophysics deep dives and paper summaries."
+      }
+    ],
+    tags: ["January Edition", "Astrophysics", "Coming Soon"]
+  },
+  {
+    id: "data",
+    num: "03",
+    name: "Space Data & Software",
+    tagline: "Gaia DR4 & Exoplanet AI",
+    leads: "Yash (Head)",
+    summary: "Exploring how massive astronomical archives like Gaia DR4 and machine-learning pipelines for exoplanet transit light curves turn raw observations into discovery.",
+    articles: [
+      {
+        kicker: "Big Data • Galactic Cartography",
+        title: "Gaia DR4: Creating a Dynamic Map of Our Galaxy Through Big Data",
+        figure: {
+          src: "january/article_gaia_dr4.webp",
+          alt: "Artist's impression of ESA's Gaia spacecraft mapping the stars of the Milky Way",
+          caption: "Figure 1: Artist’s impression of Gaia mapping the stars of the Milky Way. Credit: ESA/ATG medialab; background: ESO/S. Brunier."
+        },
+        paragraphs: [
+          "On 2 December 2026, the European Space Agency (ESA) released Gaia Data Release 4 (DR4), a major milestone in the study of our galaxy. The Gaia mission was designed to create a highly accurate, three-dimensional map of the Milky Way by measuring the positions, distances, motions, and other properties of stars and many other celestial objects.",
+          "Gaia DR4 is based on 66 months of observations and contains data for approximately 2.8 billion objects. The release includes around 400 terabytes of information, including individual measurements collected over time. This makes it possible to study not only where stars are, but also how their brightness and positions change.",
+          "Handling such a large dataset requires sophisticated software and computing systems. The Gaia Data Processing and Analysis Consortium uses specialised pipelines to transform raw spacecraft measurements into calibrated scientific data. Researchers can then query the Gaia Archive, analyse time-series observations, and use statistical methods and machine-learning techniques to classify objects and identify patterns.",
+          "One important application is galactic archaeology: by studying stellar positions, motions, and chemical properties, astronomers can investigate how the Milky Way formed and changed through interactions with smaller galaxies.",
+          "Gaia DR4 shows how modern astronomy depends on both precision instruments and large-scale data engineering. It turns billions of measurements into a dynamic record of our galaxy’s history."
+        ],
+        references: [
+          { text: "Max Planck Institute for Astronomy, A Bonanza for Astronomy: Gaia’s Fourth Data Release (DR4) Goes Public (2 December 2026)", url: "https://www.mpia.de/6498503/2026_12_GaiaDR4_EN" },
+          { text: "ESA, Gaia Data Release 4 Documentation", url: "https://gea.esac.esa.int/archive/documentation/GDR4/" },
+          { text: "ESA, Gaia Mapping the Stars of the Milky Way (image and credit)", url: "https://www.esa.int/ESA_Multimedia/Images/2013/12/Gaia_mapping_the_stars_of_the_Milky_Way" }
+        ]
+      },
+      {
+        kicker: "AI & Data Analysis • Exoplanets",
+        title: "Finding Worlds Beyond Our Solar System: AI and Data Analysis in Exoplanet Discovery",
+        figure: {
+          src: "january/article_wasp96b_lightcurve.webp",
+          alt: "JWST NIRISS transit light curve of hot gas giant exoplanet WASP-96 b",
+          caption: "Figure 2: JWST NIRISS transit light curve of the exoplanet WASP-96 b, showing the change in brightness as the planet passes in front of its star. Illustration credit: NASA, ESA, CSA, STScI."
+        },
+        paragraphs: [
+          "Thousands of planets have been discovered beyond our solar system. These worlds, known as exoplanets, are often too distant and faint to be observed directly. Astronomers therefore rely on indirect detection methods and computational analysis to find them.",
+          "One of the most successful techniques is the transit method. When a planet passes in front of its host star, it blocks a small fraction of the star’s light. A telescope records a slight decrease in brightness, which can be plotted over time as a graph called a light curve. Repeated dips may indicate that a planet is orbiting the star. The depth and timing of these dips help researchers estimate a planet’s size and orbital period.",
+          "Space telescopes such as NASA’s Kepler and Transiting Exoplanet Survey Satellite (TESS) collect enormous numbers of brightness measurements. Software is essential for turning these measurements into useful discoveries. Algorithms search light curves for repeating patterns, correct instrumental effects, and help separate possible planetary signals from noise caused by stellar activity or measurement errors.",
+          "Machine-learning methods can also help classify signals and prioritise promising candidates for further study. Tools written in Python allow researchers to clean datasets, visualise light curves, perform statistical tests, and compare observations with physical models.",
+          "Exoplanet research is a clear example of how astronomy now combines telescope observations with data science. A computer may identify the signature of a planet without ever capturing a direct image of that planet, showing how powerful careful measurement and software analysis can be."
+        ],
+        references: [
+          { text: "NASA, Exoplanet Exploration", url: "https://science.nasa.gov/exoplanets/" },
+          { text: "NASA, Exoplanet WASP-96 b (NIRISS Transit Light Curve)", url: "https://science.nasa.gov/asset/webb/exoplanet-wasp-96-b-niriss-transit-light-curve/" },
+          { text: "NASA, Exoplanet Watch", url: "https://science.nasa.gov/citizen-science/exoplanet-watch/" }
+        ]
+      }
+    ],
+    tags: ["Gaia DR4", "Big Data", "Time-Series Analysis", "Exoplanets", "Transit Method", "Machine Learning"]
+  },
+  {
+    id: "tech",
+    num: "04",
+    name: "Astro-Tech & Instrumentation",
+    tagline: "Methalox Propulsion & Gravitational Waves",
+    leads: "Aryan (Head) &nbsp;|&nbsp; Pratik (Co-Head)",
+    summary: "From ISRO’s indigenous 1100 kN LOX-Methane rocket engine for NGLV to the precision laser interferometry behind LIGO’s gravitational-wave detections.",
+    articles: [
+      {
+        kicker: "Rocket Propulsion and Engineering",
+        title: "ISRO’s LOX-Methane Engine",
+        subtitle: "Powering India’s Next Generation of Rockets",
+        figure: {
+          src: "january/article_lox_turbopump.webp",
+          alt: "LOX turbo pump at ISRO's cold flow test facility",
+          caption: "LOX Turbo pump at cold flow test facility. Image Credit: ISRO."
+        },
+        paragraphs: [
+          "The future of space exploration depends not only on reaching space but also on making rockets more efficient, reusable and sustainable. Moving towards this goal, ISRO is developing an indigenous Liquid Oxygen–Methane (LOX-Methane) engine, a promising propulsion technology intended for India’s Next Generation Launch Vehicle (NGLV).",
+          "LOX-Methane engines use liquid oxygen as the oxidiser and liquid methane as the fuel. When these propellants burn inside a combustion chamber, they produce high-temperature gases that generate thrust and propel the rocket forward.",
+          "Compared with conventional hydrocarbon fuels, methane offers cleaner combustion and potentially reduces carbon deposits inside engine components, making it attractive for reusable launch vehicles. Methane can also potentially be produced on Mars using locally available carbon dioxide and hydrogen derived from water, an interesting prospect for future exploration.",
+          "ISRO formally initiated the development of its 1100 kN LOX-Methane engine, designated LME1100, in 2023. The programme involves developing critical subsystems, including turbopumps, igniters, gas generators and thrust chambers.",
+          "A major milestone came in November 2026, when ISRO successfully conducted a 200-second ignition test of the full-scale gas generator at its Propulsion Complex in Mahendragiri. The engine’s development also incorporates additive manufacturing, with more than 70% of its components realised through this technology.",
+          "The LME1100 programme combines combustion engineering, cryogenic fluid handling, turbomachinery, advanced materials, additive manufacturing and precision control systems."
+        ],
+        didYouKnow: "Methane could potentially be manufactured on Mars using atmospheric carbon dioxide and hydrogen obtained from water, supporting future return missions.",
+        keyTakeaway: "ISRO’s LOX-Methane engine development represents an important step towards indigenous, advanced and potentially reusable launch vehicle technology.",
+        references: [
+          { text: "ISRO, Development of LOX-Methane Engine in ISRO", url: "https://www.isro.gov.in/LOX_Methane_engine.html" }
+        ]
+      },
+      {
+        kicker: "Space Science and Instrumentation",
+        title: "Gravitational Waves",
+        subtitle: "Listening to the Ripples of the Universe",
+        figure: {
+          src: "january/article_ligo_hanford.webp",
+          alt: "Aerial photograph of LIGO Hanford Observatory showing its two 4 km arms",
+          caption: "Aerial photograph (2023) of LIGO Hanford Observatory. Image Credit: Caltech/MIT/LIGO Laboratory."
+        },
+        paragraphs: [
+          "Imagine detecting the collision of two black holes billions of light-years away without seeing them through a telescope. This is possible through gravitational waves – tiny ripples in the fabric of spacetime that carry information about some of the universe’s most energetic events.",
+          "Predicted by Albert Einstein in 1916 through his General Theory of Relativity, gravitational waves are produced when massive objects undergo extreme acceleration, such as two black holes or neutron stars orbiting and eventually merging. These waves travel through space at the speed of light, carrying information about their cosmic origins.",
+          "One of the most remarkable instruments designed to detect these waves is LIGO (Laser Interferometer Gravitational-wave Observatory). It uses two perpendicular arms, each approximately 4 kilometres long, through which laser beams travel.",
+          "When a gravitational wave passes through Earth, it causes an incredibly small change in the relative lengths of these arms. This alters the interference pattern of the laser beams, allowing scientists to detect the signal.",
+          "The first direct detection, recorded on 14 September 2015, confirmed a century-old prediction of Einstein and opened an entirely new way of observing the universe."
+        ],
+        figure2: {
+          src: "january/article_michelson_interferometer.webp",
+          alt: "Diagram showing the layout of a basic Michelson interferometer",
+          caption: "Layout of a basic Michelson Interferometer using a laser as the light source. Credit: ligo.caltech.edu - what-is-interferometer."
+        },
+        paragraphs2: [
+          "LIGO demonstrates the power of precision engineering, combining laser optics, vacuum technology, vibration isolation, photodetectors and advanced signal processing to measure extraordinarily tiny changes in distance."
+        ],
+        didYouKnow: "The first gravitational-wave signal detected by LIGO originated from two merging black holes approximately 1.3 billion light-years away.",
+        keyTakeaway: "Gravitational-wave astronomy allows humanity to explore cosmic events that traditional telescopes cannot directly observe, opening a new window into the universe.",
+        references: [
+          { text: "LIGO Caltech, What Are Gravitational Waves?", url: "https://www.ligo.caltech.edu/page/what-are-gw" },
+          { text: "LIGO Caltech, What Is LIGO?", url: "https://www.ligo.caltech.edu/page/what-is-ligo" },
+          { text: "LIGO Scientific Collaboration, Gravitational-Wave Science", url: "https://ligo.org/gravitational-wave-science/" },
+          { text: "LIGO Scientific Collaboration, GW150914: First Detection", url: "https://ligo.org/detections/gw150914/" }
+        ]
+      }
+    ],
+    tags: ["ISRO LME1100", "LOX-Methane", "NGLV", "Gravitational Waves", "LIGO", "Michelson Interferometer"]
+  },
+  {
+    id: "sat",
+    num: "05",
+    name: "Satellite & Communication",
+    tagline: "Orbit Signal: January 2027",
+    leads: "Namya (Head) &nbsp;|&nbsp; Hiren (Co-Head)",
+    summary: "Welcome to the first issue of the new year. This month we look at a landmark step for reusable rockets and two satellites India helped place in orbit.",
+    articles: [
+      {
+        kicker: "Orbit Signal • Launch & Recovery",
+        title: "What’s New: SpaceX Catches Both Halves of Starship",
+        figure: {
+          src: "january/article_starship_catch.webp",
+          alt: "Starship Super Heavy booster being caught by Mechazilla launch tower arms",
+          caption: "Figure 1: Starship Booster Landing on Mechzilla (prior Flight 5 tower catch, 13 Oct 2024; illustrative of Mechazilla catch hardware). Credit: Steve Jurvetson · CC BY 2.0 · via Wikimedia Commons."
+        },
+        paragraphs: [
+          "On 22 December 2026, SpaceX caught the upper stage (Ship 43) of its <strong>Starship Flight 16</strong> rocket after roughly 22 to 22.5 hours in orbit. The Super Heavy V3 booster (Booster 23) had been caught roughly 22 hours earlier, just minutes after liftoff—marking the first time SpaceX recovered both stages of an orbital rocket in a single mission. The flight also deployed 24 next-generation Starlink V3 internet satellites.",
+          "<strong>Why it matters to us:</strong> recovering and reflying both stages could make launches cheaper and more frequent, expanding access to orbit for communication and science satellites.",
+          "<strong>How the mission went:</strong> Flight 16 lifted off from Starbase Pad 2 in Texas on 21 December 2026 (following a ground-system leak scrub on 20 December). Powered by 33 Raptor 3 engines, the booster returned about seven minutes later and was caught by Tower 2’s giant mechanical arms, nicknamed “Mechazilla.” Ship 43 continued to orbit, released 24 Starlink V3 satellites, and returned for a tower catch the next afternoon.",
+          "<strong>The road to success:</strong> on Flight 15 in November 2026 (13–14 November), SpaceX caught the ship for the first time but lost the booster after a low-fuel abort diverted it offshore. On Flight 16, increased propellant reserves let both stages come home.",
+          "<strong>Why catch a rocket?</strong> The launch tower replaces heavy landing legs on the rocket and returns each stage straight to the launch site for inspection and turnaround."
+        ],
+        references: [
+          { text: "SpaceX, Starship Flight 16", url: "https://www.spacex.com/launches/starship-flight-16/" },
+          { text: "Spaceflight Now, Starship Flight 16 Live Coverage", url: "https://spaceflightnow.com/2026/12/20/live-coverage-spacex-attempts-full-rocket-recovery-with-starship-flight-16/" },
+          { text: "Engadget, SpaceX Recovers Entire Starship Launch Vehicle", url: "https://www.engadget.com/2354936/spacex-recovers-starship-launch-vehicle-first-time/" },
+          { text: "SpaceQ, SpaceX Catches First V3 Booster on Flight 16", url: "https://spaceq.ca/starship-flight-16-first-v3-booster-catch/" },
+          { text: "Image 1 (Starship Mechazilla catch, Flight 5): Steve Jurvetson (CC BY 2.0)", url: "https://commons.wikimedia.org/wiki/File:Starship_Booster_Landing_on_Mechzilla_(54064036815).jpg" }
+        ]
+      },
+      {
+        kicker: "Satellite Spotlight • ISRO & NASA",
+        title: "Satellite Spotlight: CMS-03 and NISAR",
+        subtitle: "CMS-03 (GSAT-7R), the messenger — and NISAR, the Earth watcher",
+        figure: {
+          src: "january/article_cms03.webp",
+          alt: "Render of ISRO's CMS-03 (GSAT-7R) satellite in on-orbit configuration with deployed solar panels",
+          caption: "Figure 2: Render of CMS-03 (GSAT-7R) in on-orbit configuration with deployed solar panels. Credit: ISRO, via Wikimedia Commons."
+        },
+        paragraphs: [
+          "<strong>CMS-03 (GSAT-7R), the messenger:</strong> ISRO launched <strong>CMS-03</strong> on 2 November 2025 aboard the <strong>LVM3-M5</strong> rocket from Satish Dhawan Space Centre, Sriharikota. With a launch mass of <strong>4,410 kg</strong>, it was the heaviest communication satellite launched from India, injected into a <strong>sub-geosynchronous transfer orbit (sub-GTO)</strong> before raising itself to its operational slot.",
+          "<strong>Function & how it works:</strong> also designated <strong>GSAT-7R</strong>, the satellite carries multi-band transponders that receive signals from ships, aircraft, or ground stations, amplify them, shift their frequency, and retransmit them over India and the surrounding oceanic region. From geostationary altitude it stays fixed over the same region, allowing ground antennas to stay steadily pointed at it.",
+          "<strong>Why it was needed:</strong> it succeeds the older <strong>GSAT-7 (Rukmini)</strong> satellite launched in 2013, expanding communication capacity for the Indian Navy."
+        ],
+        figure2: {
+          src: "january/article_nisar_science.webp",
+          alt: "NASA SVS official graphic of the NISAR satellite and its ecosystem science capabilities",
+          caption: "Figure 3: NISAR Satellite and Science (SVS31367). Credit: NASA’s Scientific Visualization Studio / Global Science and Technology, Inc., via Wikimedia Commons."
+        },
+        paragraphs2: [
+          "<strong>NISAR, the Earth watcher:</strong> NISAR is a joint mission of NASA and ISRO, launched on 30 July 2025 aboard ISRO’s <strong>GSLV-F16 (GSLV Mk II)</strong> rocket into a sun-synchronous polar orbit at about <strong>747 km</strong> altitude. It entered its science phase in November 2025.",
+          "<strong>Function & how it works:</strong> NISAR uses dual-frequency synthetic aperture radar (L-band and S-band) with a <strong>12-metre</strong> unfurlable mesh reflector, repeating its exact ground track every <strong>12 days</strong> through clouds and darkness. Comparing radar echoes across passes reveals vertical ground movement as small as <strong>about 1 centimetre</strong> (0.4 inches).",
+          "<strong>Two radars, two strengths:</strong> NASA’s L-band radar (~24 cm wavelength) penetrates deeper into dense vegetation and ice, while ISRO’s S-band radar (~10 cm wavelength, developed at the Space Applications Centre in Ahmedabad) excels at studying crops, light vegetation, and snowpack moisture.",
+          "<strong>Use in daily life:</strong> open NISAR data supports monitoring of floods, landslides, land subsidence, glaciers, coastal change, and earthquake damage."
+        ],
+        references: [
+          { text: "ISRO, LVM3-M5 / CMS-03 Mission", url: "https://www.isro.gov.in/LVM3_M5_CMS_03_MISSION.html" },
+          { text: "NASA Science, NISAR Mission Overview", url: "https://science.nasa.gov/mission/nisar/mission-overview/" },
+          { text: "ISRO, GSLV-F16 / NISAR Mission", url: "https://www.isro.gov.in/Mission_GSLVF16_NISAR_Home.html" },
+          { text: "Image 2 (CMS-03 / GSAT-7R render): ISRO via Wikimedia Commons", url: "https://commons.wikimedia.org/wiki/Category:Satellites_of_India" },
+          { text: "Image 3 (NISAR official graphic): NASA SVS / GST Inc.", url: "https://commons.wikimedia.org/wiki/File:NISAR_Satellite_and_Science_(SVS31367).png" }
+        ]
+      }
+    ],
+    tags: ["Starship Flight 16", "Starlink V3", "CMS-03", "GSAT-7R", "NISAR"]
+  }
+];
+
+const EDITIONS = {
+  0: JANUARY_DEPARTMENTS,
+  10: DEPARTMENTS,
+  11: DECEMBER_DEPARTMENTS
+};
+
+function getActiveDepartments() {
+  return EDITIONS[currentEditionIndex] || DEPARTMENTS;
+}
 
 let isReaderOpen = false;
 
@@ -1273,7 +2152,8 @@ function closeEdition() {
 }
 
 function navReader(delta) {
-  const totalPages = 1 + DEPARTMENTS.length;
+  const depts = getActiveDepartments();
+  const totalPages = 1 + depts.length;
   const newPage = currentReaderPage + delta;
   if (newPage >= 0 && newPage < totalPages) {
     currentReaderPage = newPage;
@@ -1290,7 +2170,8 @@ function renderReaderPage() {
   curCard = null;
   if (typeof tc !== 'undefined') tc.classList.remove('locked');
   const monthData = M[currentEditionIndex] || ["Special", "Exploring the depths of the night sky."];
-  const totalPages = 1 + DEPARTMENTS.length;
+  const depts = getActiveDepartments();
+  const totalPages = 1 + depts.length;
   
   // Update Topbar
   $('reader-edition-tag').textContent = `ASTRA PERIHELION • ${monthData[0].toUpperCase()} EDITION`;
@@ -1324,7 +2205,7 @@ function renderReaderPage() {
         </div>
 
         <div class="dept-grid">
-          ${DEPARTMENTS.map((dept, idx) => `
+          ${depts.map((dept, idx) => `
             <div class="dept-card-btn" onclick="jumpReaderPage(${idx + 1})" role="button" tabindex="0">
               <div class="dept-card-top">
                 <span class="dept-card-num">${dept.num}</span>
@@ -1340,7 +2221,7 @@ function renderReaderPage() {
     `;
   } else {
     // Pages 1..5: Department Pages (Digital Journal or Overview)
-    const dept = DEPARTMENTS[currentReaderPage - 1];
+    const dept = depts[currentReaderPage - 1];
     
     if (dept.articles && dept.articles.length > 0) {
       // Native Digital Journal Layout for Published Articles
@@ -1367,7 +2248,7 @@ function renderReaderPage() {
               
               ${art.figure ? `
                 <figure class="journal-figure">
-                  <img src="${art.figure.src}" alt="${art.figure.alt}" class="journal-fig-img" loading="lazy">
+                  <img src="${art.figure.src}" alt="${art.figure.alt}" class="journal-fig-img" loading="lazy" decoding="async">
                   <figcaption class="journal-fig-caption">${art.figure.caption}</figcaption>
                 </figure>
               ` : ''}
@@ -1383,9 +2264,71 @@ function renderReaderPage() {
 
               ${art.paragraphs2 ? art.paragraphs2.map(p => `<p class="journal-article-p">${p}</p>`).join('') : ''}
 
+              ${art.stats && art.stats.length > 0 ? `
+                <div class="journal-stats">
+                  ${art.stats.map(st => `
+                    <div class="journal-stat-card">
+                      <div class="journal-stat-value">${st.value}</div>
+                      <div class="journal-stat-label">${st.label}</div>
+                    </div>
+                  `).join('')}
+                </div>
+              ` : ''}
+
+              ${art.guideBox ? `
+                <div class="journal-guide-box">
+                  <div class="journal-guide-title">${art.guideBox.title}</div>
+                  <div class="journal-guide-grid">
+                    <ul>${art.guideBox.bullets.map(b => `<li>${b}</li>`).join('')}</ul>
+                    <ol>${art.guideBox.tips.map(t => `<li>${t}</li>`).join('')}</ol>
+                  </div>
+                </div>
+              ` : ''}
+
+              ${art.table ? `
+                <div class="journal-table-section">
+                  ${art.table.title ? `<div class="journal-table-heading">${art.table.title}</div>` : ''}
+                  <div class="journal-table-wrap">
+                    <table class="journal-table">
+                      <thead>
+                        <tr>${art.table.headers.map(h => `<th>${h}</th>`).join('')}</tr>
+                      </thead>
+                      <tbody>
+                        ${art.table.rows.map(row => `<tr>${row.map(cell => `<td>${cell}</td>`).join('')}</tr>`).join('')}
+                      </tbody>
+                    </table>
+                  </div>
+                </div>
+              ` : ''}
+
+              ${art.interactiveCard ? `
+                <div class="journal-interactive-card">
+                  <div class="journal-interactive-copy">
+                    <div class="journal-interactive-kicker">${art.interactiveCard.kicker}</div>
+                    <h4 class="serif journal-interactive-title">${art.interactiveCard.title}</h4>
+                    <p class="journal-interactive-desc">${art.interactiveCard.desc}</p>
+                    <div class="journal-interactive-actions">
+                      <a href="${art.interactiveCard.url}" target="_blank" rel="noopener noreferrer" class="journal-interactive-btn">${art.interactiveCard.ctaLabel}</a>
+                      ${art.interactiveCard.note ? `<span class="journal-interactive-note">${art.interactiveCard.note}</span>` : ''}
+                    </div>
+                  </div>
+                  <a href="${art.interactiveCard.url}" target="_blank" rel="noopener noreferrer" class="journal-qr-link" aria-label="${art.interactiveCard.qrAlt}">
+                    <img src="${art.interactiveCard.qrSrc}" alt="${art.interactiveCard.qrAlt}" class="journal-qr-img" loading="lazy" decoding="async">
+                    <span class="journal-qr-caption">${art.interactiveCard.qrCaption.replace(/\n/g, '<br>')}</span>
+                  </a>
+                </div>
+              ` : ''}
+
+              ${art.didYouKnow ? `
+                <div class="journal-takeaway">
+                  <span class="takeaway-label">Did You Know?</span>
+                  <p>${art.didYouKnow}</p>
+                </div>
+              ` : ''}
+
               ${art.keyTakeaway ? `
                 <div class="journal-takeaway">
-                  <span class="takeaway-label">Key Takeaway</span>
+                  <span class="takeaway-label">${art.takeawayLabel || 'Key Takeaway'}</span>
                   <p>${art.keyTakeaway}</p>
                 </div>
               ` : ''}
@@ -1503,26 +2446,38 @@ const padding = W < 600 ? 150 : 170;
 const kx=Math.max(2, (W-padding)/32);
 const X=d=>W/2+(eot(d)-1.4)*kx,Y=d=>P+(23.5-dec(d))/47*(H-2*P);
 
-let minDoy = 999, maxDoy = 0;
-M.forEach((m,i) => { 
-  if(m[2]) {
-    if(doy[i] < minDoy) minDoy = doy[i];
-    if(doy[i] > maxDoy) maxDoy = doy[i];
-  }
-});
+const releasedDoys = M.map((m, i) => (m[2] ? doy[i] : null)).filter(v => v !== null).sort((a, b) => a - b);
 
-let pWhite1='', pViolet='', pWhite2='';
-if (maxDoy === 0 || minDoy === maxDoy) {
-  for(let d=1;d<=365;d++) pWhite1 += (d==1?'M':'L') + X(d).toFixed(1)+' '+Y(d).toFixed(1);
-  pWhite1 += ' Z';
-} else {
-  for(let d=1;d<=365;d++){
-    const pt = X(d).toFixed(1)+' '+Y(d).toFixed(1);
-    if (d <= minDoy) pWhite1 += (d==1?'M':'L') + pt;
-    if (d >= minDoy && d <= maxDoy) pViolet += (d==minDoy?'M':'L') + pt;
-    if (d >= maxDoy) pWhite2 += (d==maxDoy?'M':'L') + pt;
+const buildArc = (startD, endD) => {
+  let d = startD, path = '', first = true;
+  while (true) {
+    path += (first ? 'M' : 'L') + X(d).toFixed(1) + ' ' + Y(d).toFixed(1);
+    first = false;
+    if (d === endD) break;
+    d = d === 365 ? 1 : d + 1;
   }
-  pWhite2 += ' L ' + X(1).toFixed(1) + ' ' + Y(1).toFixed(1);
+  return path;
+};
+
+let pWhite = '', pViolet = '';
+if (releasedDoys.length < 2) {
+  for (let d = 1; d <= 365; d++) pWhite += (d == 1 ? 'M' : 'L') + X(d).toFixed(1) + ' ' + Y(d).toFixed(1);
+  pWhite += ' Z';
+} else {
+  // Trace the shorter continuous arc across year-end (e.g., Nov -> Dec -> Jan) by skipping the largest unreleased gap
+  let maxGap = -1, gapStart = releasedDoys[0], gapEnd = releasedDoys[0];
+  for (let i = 0; i < releasedDoys.length; i++) {
+    const a = releasedDoys[i];
+    const b = releasedDoys[(i + 1) % releasedDoys.length];
+    const gap = (b - a + 365) % 365;
+    if (gap > maxGap) {
+      maxGap = gap;
+      gapStart = a;
+      gapEnd = b;
+    }
+  }
+  pViolet = buildArc(gapEnd, gapStart);
+  pWhite = buildArc(gapStart, gapEnd);
 }
 
 let g='';
@@ -1531,9 +2486,8 @@ g+=`<line x1="${x}" y1="${y}" x2="${x}" y2="${y+14}" stroke="#ffb23e" stroke-opa
 trace.setAttribute('viewBox',`0 0 ${W} ${H}`);
 
 let paths = '';
-if (pWhite1) paths += `<path d="${pWhite1}" fill="none" stroke="#ffffff" stroke-width="2" stroke-opacity=".5" stroke-dasharray="2 7"/>`;
-if (pViolet && minDoy !== maxDoy) paths += `<path d="${pViolet}" fill="none" stroke="#7c3aed" stroke-width="2" stroke-opacity="1" stroke-dasharray="2 7"/>`;
-if (pWhite2) paths += `<path d="${pWhite2}" fill="none" stroke="#ffffff" stroke-width="2" stroke-opacity=".5" stroke-dasharray="2 7"/>`;
+if (pWhite) paths += `<path d="${pWhite}" fill="none" stroke="#ffffff" stroke-width="2" stroke-opacity=".5" stroke-dasharray="2 7"/>`;
+if (pViolet) paths += `<path d="${pViolet}" fill="none" stroke="#7c3aed" stroke-width="2" stroke-opacity="1" stroke-dasharray="2 7"/>`;
 
 trace.innerHTML = paths + g;
 }
