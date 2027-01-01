@@ -1164,28 +1164,73 @@ const dec=d=>23.45*Math.sin(2*Math.PI*(d-81)/365);
 // Placeholder Days of Year (spaced mid-month). Update these 12 numbers (1-365) when actual publish dates are known.
 const doy=[15,45,74,105,135,166,196,227,258,288,319,349];
 
-/* live moon phase (Calibrated for India / IST) */
+/* live moon phase (Jean Meeus ecliptic elongation — true UTC astronomical instant) */
 function updateMoonPhase() {
-  const lp = 2551442.8; // Lunar cycle in seconds (29.53 days)
-  const now = new Date().getTime() / 1000;
-  
-  // Reference: Exact New Moon time on Jan 11, 2024 at 5:27 PM IST (Indian Standard Time)
-  const newMoonIST = 1704974220; 
-  
-  const phase = ((now - newMoonIST) % lp) / lp;
+  const DEG = Math.PI / 180;
+  const norm360 = a => ((a % 360) + 360) % 360;
+  const jd = Date.now() / 86400000 + 2440587.5;
+  const T = (jd - 2451545.0) / 36525;
+
+  // Solar mean longitude, mean anomaly & equation of center (Meeus Ch. 25)
+  const L0 = norm360(280.46646 + 36000.76983 * T + 0.0003032 * T * T);
+  const M  = norm360(357.52911 + 35999.05029 * T - 0.0001537 * T * T);
+  const cSun =
+    (1.914602 - 0.004817 * T - 0.000014 * T * T) * Math.sin(M * DEG) +
+    (0.019993 - 0.000101 * T) * Math.sin(2 * M * DEG) +
+    0.000289 * Math.sin(3 * M * DEG);
+  const lambdaSun = norm360(L0 + cSun);
+
+  // Lunar mean longitude, elongation, mean anomaly, arg of latitude (Meeus Ch. 47)
+  const Lp = norm360(218.3164477 + 481267.88123421 * T - 0.0015786 * T * T);
+  const D  = norm360(297.8501921 + 445267.1114034 * T - 0.0018819 * T * T);
+  const Mp = norm360(134.9633964 + 477198.8675055 * T + 0.0087414 * T * T);
+  const F  = norm360(93.2720950  + 483202.0175233 * T - 0.0036539 * T * T);
+  const dL =
+      6.288774 * Math.sin(Mp * DEG)
+    + 1.274027 * Math.sin((2 * D - Mp) * DEG)
+    + 0.658314 * Math.sin(2 * D * DEG)
+    + 0.213618 * Math.sin(2 * Mp * DEG)
+    - 0.185116 * Math.sin(M * DEG)
+    - 0.114332 * Math.sin(2 * F * DEG)
+    + 0.058793 * Math.sin((2 * D - 2 * Mp) * DEG)
+    + 0.057066 * Math.sin((2 * D - M - Mp) * DEG)
+    + 0.053322 * Math.sin((2 * D + Mp) * DEG)
+    + 0.045758 * Math.sin((2 * D - M) * DEG)
+    - 0.040923 * Math.sin((M - Mp) * DEG)
+    - 0.034720 * Math.sin(D * DEG)
+    - 0.030383 * Math.sin((M + Mp) * DEG)
+    + 0.015327 * Math.sin((2 * D - 2 * F) * DEG)
+    - 0.012528 * Math.sin((Mp + 2 * F) * DEG)
+    + 0.010980 * Math.sin((Mp - 2 * F) * DEG);
+  const lambdaMoon = norm360(Lp + dL);
+
+  const elongation = norm360(lambdaMoon - lambdaSun);
+  const illum = Math.round(((1 - Math.cos(elongation * DEG)) / 2) * 100);
+
+  // Primary phases within ±6° (~±12 hours) of exact syzygy/quadrature
   let icon, text;
-  if (phase < 0.03 || phase > 0.97) { icon = '🌑'; text = 'New Moon'; }
-  else if (phase < 0.22) { icon = '🌒'; text = 'Waxing Crescent'; }
-  else if (phase < 0.28) { icon = '🌓'; text = 'First Quarter'; }
-  else if (phase < 0.47) { icon = '🌔'; text = 'Waxing Gibbous'; }
-  else if (phase < 0.53) { icon = '🌕'; text = 'Full Moon'; }
-  else if (phase < 0.72) { icon = '🌖'; text = 'Waning Gibbous'; }
-  else if (phase < 0.78) { icon = '🌗'; text = 'Last Quarter'; }
-  else { icon = '🌘'; text = 'Waning Crescent'; }
-  if($('moon-icon')) $('moon-icon').innerText = icon;
-  if($('moon-text')) $('moon-text').innerText = text;
+  if (elongation < 6 || elongation >= 354) { icon = '🌑'; text = 'New Moon'; }
+  else if (elongation < 84)                { icon = '🌒'; text = 'Waxing Crescent'; }
+  else if (elongation < 96)                { icon = '🌓'; text = 'First Quarter'; }
+  else if (elongation < 174)               { icon = '🌔'; text = 'Waxing Gibbous'; }
+  else if (elongation < 186)               { icon = '🌕'; text = 'Full Moon'; }
+  else if (elongation < 264)               { icon = '🌖'; text = 'Waning Gibbous'; }
+  else if (elongation < 276)               { icon = '🌗'; text = 'Last Quarter'; }
+  else                                     { icon = '🌘'; text = 'Waning Crescent'; }
+
+  if ($('moon-icon')) $('moon-icon').innerText = icon;
+  if ($('moon-text')) $('moon-text').innerText = text;
+  if ($('moon-phase')) {
+    const label = `${text} (${illum}% illuminated)`;
+    $('moon-phase').setAttribute('aria-label', `Current Moon Phase: ${label}`);
+    $('moon-phase').setAttribute('title', label);
+  }
 }
 updateMoonPhase();
+setInterval(updateMoonPhase, 15 * 60 * 1000);
+document.addEventListener('visibilitychange', () => {
+  if (!document.hidden) updateMoonPhase();
+});
 
 /* cards */
 const stage=$('stage'),trace=$('trace'),cards=[];
